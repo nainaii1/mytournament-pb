@@ -281,6 +281,11 @@ a { text-decoration: none; }
   color: var(--deep-court);
 }
 .empty-sub { font-size: 13px; color: var(--mid-green); line-height: 1.5; }
+.empty-state.empty-upcoming { padding: 28px 24px 8px; }
+.empty-upcoming .empty-sub { max-width: 34ch; }
+
+/* Finished events in "Recently played" */
+.card.past { opacity: 0.7; }
 
 /* Ensure closing-soon anchor isn't hidden under taller sticky filterbar */
 [id="closing-soon"] { scroll-margin-top: 200px; }
@@ -326,7 +331,7 @@ main { max-width: 480px; margin: 0 auto; padding: 18px 16px 24px; }
   padding: 12px 14px;
   margin-bottom: 10px;
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr); /* minmax: long content can't push past the card edge */
   gap: 12px;
   transition: transform 120ms ease;
 }
@@ -389,8 +394,10 @@ main { max-width: 480px; margin: 0 auto; padding: 18px 16px 24px; }
   display: flex; align-items: flex-start; justify-content: space-between;
   gap: 10px; margin-bottom: 8px; flex-wrap: wrap;
 }
-.pairs { display: flex; gap: 14px; }
+.pairs { display: flex; flex-wrap: wrap; gap: 6px 14px; min-width: 0; }
 .pair { min-width: 0; } /* let long fee text wrap instead of widening the page */
+.pair:first-child { min-width: 7ch; } /* long fee text wraps by word, and the prize drops below it */
+.pair:last-child { flex-shrink: 0; } /* prize keeps its width */
 .pair .k {
   font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em;
   color: var(--mid-green); font-weight: 600; margin-bottom: 0;
@@ -988,10 +995,10 @@ body.about-mode .filter-trigger-row { display: none; }
   main,
   .footer-inner { max-width: 1200px; }
 
-  /* 3-column card grid */
+  /* Card grid: 3 columns on wide screens, 2 when cards would get too narrow */
   .cards-wrap {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(max(260px, calc((100% - 24px) / 3)), 1fr));
     gap: 12px; align-items: stretch;
   }
   .cards-wrap .card { margin-bottom: 0; }

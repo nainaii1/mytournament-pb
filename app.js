@@ -104,6 +104,10 @@ function regBadgeInfo(t, todayStr) {
   const raw = (t["Reg Deadline"] || "").trim();
   const lower = raw.toLowerCase();
 
+  if (t.isPast) {
+    return { cls: "closed", text: `Played · ${formatShortDate(lastDay(t))}` };
+  }
+
   if (t.isClosed) {
     if (lower === "once full") return { cls: "closed", text: "Reg closed · Closes once full" };
     const startDays = daysUntil(t["Start Date"] || "", todayStr);
@@ -161,17 +165,27 @@ function sortTournaments(tournaments, mode) {
   return arr;
 }
 
-// Splits tournaments into display sections. Hides past-end-date entries.
+// Last day of a tournament: End Date, or Start Date for one-day events.
+function lastDay(t) {
+  const e = t["End Date"] || "";
+  return DATE_RE.test(e) ? e : (t["Start Date"] || "");
+}
+
+// Splits tournaments into display sections. Finished events go to `past`,
+// most recent first, so the page still has something to show between scans.
 function bucketTournaments(tournaments, todayStr) {
-  const closingSoon = [], comingUp = [];
+  const closingSoon = [], comingUp = [], past = [];
   for (const t of tournaments) {
-    const endDate = t["End Date"] || "";
-    if (endDate && DATE_RE.test(endDate) && isPastDate(endDate, todayStr)) continue;
+    if (t.isPast) { past.push(t); continue; }
     if (t.isClosingSoon) { closingSoon.push(t); continue; }
     comingUp.push(t); // includes open-reg, closed-reg, and live tournaments
   }
-  return { closingSoon, comingUp };
+  past.sort((a, b) => lastDay(b).localeCompare(lastDay(a)));
+  return { closingSoon, comingUp, past };
 }
+
+// How many recently played events to show when no month/search filter is on.
+const RECENT_LIMIT = 6;
 
 // ── Render helpers ────────────────────────────────────────────────────────
 
@@ -259,7 +273,11 @@ function renderCard(t, todayStr) {
     ? `<span class="platform-dot" data-platform="${escapeAttr(platformKey)}"></span>`
     : "";
   const hasURL  = regURL && regURL !== "#" && regURL !== "undefined";
-  const btnHTML = isClosed
+  const btnHTML = t.isPast
+    ? (hasURL
+        ? `<a class="btn-register closed-link" href="${regURL}" target="_blank" rel="noopener">${dotHTML}${escapeHtml(platform || "Event page")} →</a>`
+        : "")
+    : isClosed
     ? (hasURL
         ? `<a class="btn-register closed-link" href="${regURL}" target="_blank" rel="noopener">${dotHTML}Reg closed · ${escapeHtml(platform || "View")} →</a>`
         : `<button class="btn-register closed" disabled>Reg closed</button>`)
@@ -267,6 +285,7 @@ function renderCard(t, todayStr) {
 
   const cardClasses = ["card",
     isClosed ? "closed-reg" : "",
+    t.isPast ? "past"       : "",
     isPick   ? "pick"       : ""
   ].filter(Boolean).join(" ");
 
@@ -407,7 +426,9 @@ function annotate(t, todayStr) {
   const isClosingSoon = !isClosed && days !== null && days >= 0 && days <= 7;
   const isLive = DATE_RE.test(sStr) && DATE_RE.test(eStr)
     && todayStr >= sStr && todayStr <= eStr;
-  return { ...t, isClosed, isClosingSoon, isLive };
+  const last = DATE_RE.test(eStr) ? eStr : sStr;
+  const isPast = DATE_RE.test(last) && isPastDate(last, todayStr);
+  return { ...t, isClosed, isClosingSoon, isLive, isPast };
 }
 
 async function fetchTournaments() {
@@ -436,7 +457,7 @@ let skillFilters  = new Set(); // empty = show all; values: "novice"|"intermedia
 let monthFilter   = null;      // null = ALL; "YYYY-MM" string when active
 let stateFilter   = null;      // null = ALL; state string (e.g. "Klang Valley") when active
 let searchQuery   = "";        // empty = show all; lowercase string when active
-const sectionCollapsed = { closing: false, coming: false, closed: false };
+const sectionCollapsed = { closing: false, coming: false, closed: false, past: false };
 let calendarMode = false;
 let aboutMode    = false;
 
@@ -653,7 +674,7 @@ function renderAll() {
     calEl.hidden = false;
     // Calendar always shows all upcoming events; skill + search filters apply
     const calTournaments = sortTournaments(
-      allTournaments.filter(matchesSkillFilter).filter(matchesSearchFilter), "date"
+      allTournaments.filter(t => !t.isPast).filter(matchesSkillFilter).filter(matchesSearchFilter), "date"
     );
     calEl.innerHTML = renderCalendar(calTournaments, todayStr);
     return;
@@ -667,7 +688,7 @@ function renderAll() {
     .filter(matchesSkillFilter)
     .filter(matchesSearchFilter);
   const sorted   = sortTournaments(filtered, sortMode);
-  const { closingSoon, comingUp } = bucketTournaments(sorted, todayStr);
+  const { closingSoon, comingUp, past } = bucketTournaments(sorted, todayStr);
 
   // Urgency strip
   const urgencyEl = document.getElementById("urgency-strip");
@@ -696,13 +717,31 @@ function renderAll() {
   // Coming up section — includes closed-reg future tournaments
   const visibleComingUp = comingUp;
   const comingEl = document.getElementById("section-coming");
-  if (searchQuery && closingSoon.length === 0 && visibleComingUp.length === 0) {
+  const filtersOn = Boolean(searchQuery || monthFilter || stateFilter || skillFilters.size);
+  // A month or search can reach back further than the recent list
+  const visiblePast = (searchQuery || monthFilter) ? past : past.slice(0, RECENT_LIMIT);
+  if (searchQuery && closingSoon.length === 0 && visibleComingUp.length === 0 && visiblePast.length === 0) {
     comingEl.innerHTML = `
 <div class="empty-state">
   <div class="empty-icon">🔍</div>
   <div class="empty-title">No tournaments found</div>
   <div class="empty-sub">Try different keywords or clear the search</div>
 </div>`;
+  } else if (closingSoon.length === 0 && visibleComingUp.length === 0) {
+    const sub = filtersOn
+      ? "No upcoming events match these filters. Try clearing one."
+      : "We only list a tournament after checking the organiser's own page, so new events show up here once they're verified.";
+    comingEl.innerHTML = `
+<div class="section-head">
+  <div class="section-title">📅 Coming up</div>
+</div>
+<div class="section-divider-bar green"></div>
+<div class="empty-state empty-upcoming">
+  <div class="empty-title">Nothing new on the calendar yet</div>
+  <div class="empty-sub">${sub}${visiblePast.length ? " Recently played events are below." : ""}</div>
+</div>`;
+  } else if (visibleComingUp.length === 0) {
+    comingEl.innerHTML = ""; // everything upcoming is already under "Closing this week"
   } else {
     comingEl.innerHTML = renderSection(
       null, "📅 Coming up", "", "green", visibleComingUp, todayStr,
@@ -710,8 +749,16 @@ function renderAll() {
     );
   }
 
-  // Reg-closed section no longer needed — merged into Coming Up
-  document.getElementById("section-closed").hidden = true;
+  // Recently played: finished events, newest first
+  const pastEl = document.getElementById("section-closed");
+  if (visiblePast.length > 0) {
+    pastEl.hidden = false;
+    pastEl.innerHTML = renderSection(
+      null, "Recently played", "muted", "muted", visiblePast, todayStr, true, "past"
+    );
+  } else {
+    pastEl.hidden = true;
+  }
 
   // Footer stats
   const statsEl = document.getElementById("footer-stats");
@@ -891,7 +938,7 @@ function renderCalendar(tournaments, todayStr) {
 </div>`;
   }
 
-  if (!rowsHTML) rowsHTML = `<div class="cal-empty">No tournaments in this window.</div>`;
+  if (!rowsHTML) rowsHTML = `<div class="cal-empty">No verified tournaments in this window yet. Recently played events are in the list view.</div>`;
 
   return `
 <div class="cal-wrap">
@@ -922,6 +969,8 @@ function renderCalendar(tournaments, todayStr) {
 async function init() {
   try {
     allTournaments = await fetchTournaments();
+    // Fold "Recently played" away when there's plenty coming up
+    sectionCollapsed.past = allTournaments.filter(t => !t.isPast).length >= 4;
     buildMonthChips(allTournaments);
     buildStateChips(allTournaments);
     renderAll();
