@@ -6,7 +6,6 @@
 const SHEET_ID = "1fBi6Mxz0pY8IFCP9hhLWB_R_i9J7obMEA5YoA6PkpDg";
 const SHEET_NAME = "Tournaments";
 const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
-const AI_NOTES_URL = "data/ai-notes.json";
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MONTH_MAP = { jan:"01",feb:"02",mar:"03",apr:"04",may:"05",jun:"06",jul:"07",aug:"08",sep:"09",oct:"10",nov:"11",dec:"12" };
@@ -267,10 +266,16 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 
 // ── Sound: synthesised "pock", on after the first tap, mute remembered ────
+// iPhones silence web-page sound while the ring/silent switch is on. A casual
+// first tap keeps that polite default (it won't stop someone's music); a
+// deliberate tap on the ball, "Replay the rally" or the Sound button asks iOS
+// to play anyway (Audio Session "playback", or a silent looping <audio> on
+// older iOS, which lifts the switch's mute for Web Audio).
 const Sound = (() => {
-  let ctx = null, master = null, noise = null, lastBounce = 0;
+  let ctx = null, master = null, noise = null, lastBounce = 0, loud = false, loop = null;
   let muted = false;
   try { muted = localStorage.getItem("pb-sound") === "off"; } catch {}
+  const IOS = /iP(hone|ad|od)/.test(navigator.platform) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
   function ensure() {
     if (muted) return null;
@@ -279,16 +284,48 @@ const Sound = (() => {
       if (!AC) return null;
       ctx = new AC();
       master = ctx.createGain();
-      master.gain.value = 0.7;
+      master.gain.value = 1;
       master.connect(ctx.destination);
       const len = Math.floor(ctx.sampleRate * 0.12);
       noise = ctx.createBuffer(1, len, ctx.sampleRate);
       const d = noise.getChannelData(0);
       for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
     }
-    if (ctx.state === "suspended") ctx.resume();
+    if (ctx.state !== "running") ctx.resume().catch(() => {});   // "suspended", or "interrupted" on iOS
     return ctx;
   }
+  function silentLoop() {
+    if (!loop) {
+      const sr = 8000, n = 4000, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+      const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+      w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt ");
+      v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+      w(36, "data"); v.setUint32(40, n * 2, true);
+      loop = document.createElement("audio");
+      loop.setAttribute("x-webkit-airplay", "deny");
+      loop.loop = true; loop.preload = "auto";
+      loop.src = URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+    }
+    loop.play().catch(() => {});
+  }
+  // A deliberate "I want to hear it" tap: play even when the phone is on silent.
+  function boost() {
+    if (muted) return Promise.resolve();
+    if (IOS) {
+      try {
+        if (navigator.audioSession) navigator.audioSession.type = "playback";
+        else silentLoop();
+      } catch { silentLoop(); }
+      loud = true;
+    }
+    const c = ensure();
+    return c ? c.resume().catch(() => {}) : Promise.resolve();   // resolves once audio is really running
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!loop) return;
+    if (document.hidden || muted) loop.pause(); else if (loud) loop.play().catch(() => {});
+  });
   // A pickleball "pock": a band-passed click plus a short hollow tone that drops in pitch.
   function pock({ tone, band, q, gain, decay }) {
     if (muted || !ctx || ctx.state !== "running") return false;
@@ -307,21 +344,24 @@ const Sound = (() => {
   }
   return {
     unlock: ensure,
+    boost,
     get muted() { return muted; },
+    get needsBoost() { return IOS && !loud && !muted; },
     setMuted(m) {
       muted = m;
       try { localStorage.setItem("pb-sound", m ? "off" : "on"); } catch {}
-      if (!m) ensure();
+      if (m) { if (loop) loop.pause(); return Promise.resolve(); }
+      return boost();
     },
     state: () => (ctx ? ctx.state : "none"),
-    hit: () => pock({ tone: 1150, band: 2600, q: 4, gain: 0.34, decay: 0.055 }),
+    hit: () => pock({ tone: 1150, band: 2600, q: 4, gain: 0.55, decay: 0.06 }),
     bounce(s = 1) {
       const now = performance.now();
       if (now - lastBounce < 165) return false;          // at most ~6 per second
       lastBounce = now;
-      return pock({ tone: 620, band: 1500, q: 3, gain: 0.22 * clamp(s, 0.2, 1), decay: 0.08 });
+      return pock({ tone: 620, band: 1500, q: 3, gain: 0.4 * clamp(s, 0.3, 1), decay: 0.08 });
     },
-    tock: () => pock({ tone: 1700, band: 3400, q: 6, gain: 0.07, decay: 0.03 }),
+    tock: () => pock({ tone: 1700, band: 3400, q: 6, gain: 0.16, decay: 0.035 }),
   };
 })();
 
@@ -333,6 +373,7 @@ let monthFilter = "";
 let stateFilter = "";
 let searchQuery = "";
 let view = "list";
+let layout = "board";            // "board" (court boxes) or "list" (compact rows)
 const sectionCollapsed = { closing: false, coming: false, past: false };
 
 const matchesSkill = t => {
@@ -430,15 +471,68 @@ function renderBox(t, today) {
 </article>`;
 }
 
+// List layout: one compact row per event, same facts, scannable at a glance.
+function renderRow(t, today) {
+  const id = esc(t.ID || "");
+  const e = endInfo(t, today);
+  const name = t["Tournament Name"] || "Untitled tournament";
+  const state = (t.State || "").trim();
+  const url = (t["Registration URL"] || "").trim();
+  const hasURL = /^https?:\/\//i.test(url);
+  const s = t["Start Date"] || "", en = t["End Date"] || "";
+  let date = "TBC";
+  if (DATE_RE.test(s)) {
+    const a = parts(s);
+    let dd = String(a.d), mon = a.mon;
+    if (DATE_RE.test(en) && en !== s) { const b = parts(en); dd = `${a.d}–${b.d}`; if (b.m !== a.m) mon = `${a.mon}–${b.mon}`; }
+    date = `<span class="dow">${a.dow}</span><b>${dd}</b><span class="mon">${mon}</span>`;
+  }
+  const lv = parseSkillLevel(t["Skill Level"] || "").map(x => {
+    const key = x.bucket === BUCKET_ALL ? "open" : bucketToCls(x.bucket);
+    const [lbl, cap] = LVL[key];
+    return x.combinedCap ? `${lbl} comb. ${x.combinedCap}` : `${lbl}${cap ? " " + cap : ""}`;
+  });
+  let count, sr;
+  if (e.n !== undefined) {
+    count = flipsHTML(e.n, { hide: true }) + `<span class="rc-u">${e.n === 1 ? "day" : "days"}</span>`;
+    sr = `${e.n} ${e.unit}, closes ${e.subDate}`;
+  } else {
+    count = `<span class="rc-w" aria-hidden="true">${esc(e.word)}</span>`;
+    sr = [e.word, e.sub].filter(Boolean).join(", ");
+  }
+  let action = "";
+  if (hasURL) {
+    const href = esc(url);
+    if (t.isPast) action = `<a class="btn-reg btn-reg--ghost sm" href="${href}" target="_blank" rel="noopener">Event page</a>`;
+    else if (t.isClosed) action = `<a class="btn-reg btn-reg--ghost sm" href="${href}" target="_blank" rel="noopener">View event</a>`;
+    else action = `<a class="btn-reg sm" data-hit href="${href}" target="_blank" rel="noopener">Register ${icon("i-out")}</a>`;
+  }
+  return `
+<article class="row ${e.cls}" id="${id}" aria-labelledby="n-${id}">
+  <p class="row-date">${date}</p>
+  <div class="row-main">
+    <h3 class="row-name" id="n-${id}">${esc(name)}</h3>
+    <p class="row-sub">${state ? `<span class="st" title="${esc(state)}">${esc(stateCode(state))}</span>` : ""}<span>${esc(t.Venue || state)}</span>${lv.length ? `<span class="row-lv">${esc(lv.join(", "))}</span>` : ""}</p>
+  </div>
+  <div class="row-count">${count}<span class="sr-only">${esc(sr)}</span></div>
+  <div class="row-foot">
+    <p class="row-money"><span>${esc(withRM(t["Entry Fee (RM)"]))}</span><small>Prize ${esc(withRM(t["Prize Pool (RM)"]))}</small></p>
+    <div class="row-act">${action}<button class="btn-share sm" type="button" data-id="${id}" aria-label="Share ${esc(name)}">${icon("i-share")}</button></div>
+  </div>
+</article>`;
+}
+
 function renderZone(key, title, sub, list, today, { anchor = "", two = false } = {}) {
   const collapsed = sectionCollapsed[key];
+  const rows = layout === "list";
+  const cls = rows ? "rows" : `boxes${two ? " two" : ""}`;
   return `
 <div class="zone-head"${anchor ? ` id="${anchor}"` : ""}>
   <h2 class="zh">${title}<em>${sub}</em></h2>
   <button class="zone-toggle" type="button" data-sec="${key}" aria-expanded="${!collapsed}" aria-controls="body-${key}">${plural(list.length, "event")} ${icon("i-chev")}</button>
 </div>
-<div class="boxes${two ? " two" : ""}" id="body-${key}"${collapsed ? " hidden" : ""}>
-${list.map(t => renderBox(t, today)).join("")}
+<div class="${cls}" id="body-${key}"${collapsed ? " hidden" : ""}>
+${list.map(t => rows ? renderRow(t, today) : renderBox(t, today)).join("")}
 </div>`;
 }
 
@@ -548,25 +642,45 @@ function renderCalendar() {
   <p class="season-note">Tap an event name to open it in the list.</p>`;
 }
 
-// ── The hero rally: serve, return, third-shot drop into the kitchen ──────
+// ── The hero rally: one full point, about 13 seconds ─────────────────────
 // Court coordinates in feet: x across (0–20, left to right from the camera),
 // y along (0 far baseline – 44 near baseline, net at 22), z height.
 const Rally = (() => {
-  const stage = $("stage"), ball = $("ball3d"), shadow = $("b-shadow"), padN = $("pad-near"), padF = $("pad-far"), replay = $("replay");
+  const stage = $("stage"), ball = $("ball3d"), shadow = $("b-shadow"), replay = $("replay");
   let u = 20, tilt = 64, token = 0, running = false;
-  // near player serves from the right; far player returns, then moves up to the kitchen line
-  const PAD_N = [16.7, 45.3, 0.55], PAD_F = [3.9, 1.0, 1.0], PAD_F2 = [8.3, 15.6, 0.9];
+  // where each player stands as the point develops
+  const N0 = [16.7, 45.3, 0.55], N1 = [12.9, 31.0, 0.55], N2 = [15.7, 31.0, 0.55];
+  const F0 = [3.9, 1.0, 1.0], F1 = [8.3, 15.6, 0.9], F2 = [5.7, 15.6, 0.9];
+  const pads = {
+    near: { el: $("pad-near"), at: N0, base: -16, dir: -1 },
+    far:  { el: $("pad-far"),  at: F0, base: 14,  dir: 1 },
+  };
   const SHOTS = [
-    { from: [15.4, 44.2, 2.6], to: [6.2, 7.5, 0],     peak: 7.0, dur: 1080, hit: "near", land: 1,   spin: 540 },  // serve, cross-court
+    // serve, cross-court; it must bounce before the return
+    { from: [15.4, 44.2, 2.6], to: [6.2, 7.5, 0],     peak: 7.0, dur: 1080, hit: "near", land: 1,   spin: 540 },
     { from: [6.2, 7.5, 0],     to: [4.6, 1.9, 2.8],   peak: 4.0, dur: 420,  spin: 180 },
-    { from: [4.6, 1.9, 2.8],   to: [12.8, 37.8, 0],   peak: 8.5, dur: 1150, hit: "far",  land: 1,   spin: 600, farMoves: true }, // deep return
+    // deep return, and the returner runs up to the kitchen line
+    { from: [4.6, 1.9, 2.8],   to: [12.8, 37.8, 0],   peak: 8.5, dur: 1150, hit: "far",  land: 1,   spin: 600, move: ["far", F1, 1600] },
     { from: [12.8, 37.8, 0],   to: [14.4, 43.6, 2.4], peak: 3.6, dur: 380,  spin: 160 },
-    { from: [14.4, 43.6, 2.4], to: [9.4, 18.6, 0],    peak: 7.5, dur: 1380, hit: "near", land: 1,   spin: 480 },  // third-shot drop
+    // third-shot drop into the kitchen; the server follows it in
+    { from: [14.4, 43.6, 2.4], to: [9.4, 18.6, 0],    peak: 7.5, dur: 1380, hit: "near", land: 1,   spin: 480, move: ["near", N1, 1500] },
     { from: [9.4, 18.6, 0],    to: [9.0, 16.6, 1.1],  peak: 1.6, dur: 330,  spin: 90 },
-    { from: [9.0, 16.6, 1.1],  to: [11.4, 26.8, 0],   peak: 4.0, dur: 900,  hit: "far2", land: 1,   spin: 260 },  // dink into the near kitchen
-    { from: [11.4, 26.8, 0],   to: [11.8, 27.8, 0],   peak: 1.0, dur: 320,  land: 0.4,  spin: 110 },
-    { from: [11.8, 27.8, 0],   to: [12.0, 28.3, 0],   peak: 0.3, dur: 190,  land: 0.2,  spin: 50 },
-    { from: [12.0, 28.3, 0],   to: [12.1, 28.6, 0],   peak: 0,   dur: 420,  spin: 40 },
+    // the dink battle, cross-court and back
+    { from: [9.0, 16.6, 1.1],  to: [11.6, 26.8, 0],   peak: 4.0, dur: 1000, hit: "far",  land: 0.8, spin: 260 },
+    { from: [11.6, 26.8, 0],   to: [12.3, 29.6, 1.0], peak: 1.7, dur: 360,  spin: 90 },
+    { from: [12.3, 29.6, 1.0], to: [6.2, 18.3, 0],    peak: 4.1, dur: 1050, hit: "near", land: 0.8, spin: 280, move: ["far", F2, 700] },
+    { from: [6.2, 18.3, 0],    to: [5.9, 16.4, 1.1],  peak: 1.7, dur: 340,  spin: 90 },
+    { from: [5.9, 16.4, 1.1],  to: [14.6, 26.5, 0],   peak: 4.0, dur: 1050, hit: "far",  land: 0.8, spin: 280, move: ["near", N2, 700] },
+    { from: [14.6, 26.5, 0],   to: [15.0, 29.4, 1.0], peak: 1.7, dur: 360,  spin: 90 },
+    { from: [15.0, 29.4, 1.0], to: [9.0, 18.0, 0],    peak: 4.0, dur: 1000, hit: "near", land: 0.8, spin: 260, move: ["far", F1, 650] },
+    { from: [9.0, 18.0, 0],    to: [8.6, 16.3, 1.6],  peak: 2.1, dur: 340,  spin: 90 },
+    // a dink sits up: speed-up, counter, put-away at the server's feet
+    { from: [8.6, 16.3, 1.6],  to: [15.3, 30.0, 2.6], peak: 3.9, dur: 430,  hit: "far",  spin: 420 },
+    { from: [15.3, 30.0, 2.6], to: [8.0, 16.0, 3.0],  peak: 3.9, dur: 420,  hit: "near", spin: 420 },
+    { from: [8.0, 16.0, 3.0],  to: [17.4, 36.6, 0],   peak: 3.4, dur: 460,  hit: "far",  land: 1,   spin: 520, whiff: true },
+    { from: [17.4, 36.6, 0],   to: [18.5, 43.2, 0],   peak: 1.9, dur: 540,  land: 0.5,  spin: 260 },
+    { from: [18.5, 43.2, 0],   to: [19.0, 46.0, 0],   peak: 0.6, dur: 300,  land: 0.25, spin: 110 },
+    { from: [19.0, 46.0, 0],   to: [19.2, 46.8, 0],   peak: 0,   dur: 420,  spin: 60 },
   ];
   const REST = SHOTS[SHOTS.length - 1].to;
 
@@ -595,20 +709,23 @@ const Rally = (() => {
     const s = shadowKF(x, y, z);
     shadow.style.transform = s.transform; shadow.style.opacity = s.opacity;
   }
-  let farAt = PAD_F;
-  function placePads(far = PAD_F) {
-    farAt = far;
-    padF.getAnimations().forEach(a => a.cancel());
-    padN.style.transform = padTf(PAD_N, -16);
-    padF.style.transform = padTf(far, 14);
+  function setPad(p, at) {
+    p.el.getAnimations().forEach(a => a.cancel());
+    p.at = at;
+    p.el.style.transform = padTf(at, p.base);
   }
-  function moveFarUp(dur) {
-    padF.animate([{ transform: padTf(PAD_F, 14) }, { transform: padTf(PAD_F2, 14) }], { duration: dur, delay: 250, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" })
-      .finished.then(() => { if (running) { padF.getAnimations().forEach(a => a.cancel()); padF.style.transform = padTf(PAD_F2, 14); farAt = PAD_F2; } }).catch(() => {});
+  const placePads = (end = false) => { setPad(pads.near, end ? N2 : N0); setPad(pads.far, end ? F1 : F0); };
+  // a player moves after their own swing has finished (delay), then settles there
+  function move(which, to, dur) {
+    const p = pads[which];
+    p.el.animate([{ transform: padTf(p.at, p.base) }, { transform: padTf(to, p.base) }],
+      { duration: dur, delay: 320, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" })
+      .finished.then(() => setPad(p, to)).catch(() => {});
   }
-  function swing(pad, p, base, dir) {
+  function swing(which) {
     if (!MOTION) return;
-    pad.animate([{ transform: padTf(p, base) }, { transform: padTf(p, base + dir * 46) }, { transform: padTf(p, base) }],
+    const p = pads[which];
+    p.el.animate([{ transform: padTf(p.at, p.base) }, { transform: padTf(p.at, p.base + p.dir * 46) }, { transform: padTf(p.at, p.base) }],
       { duration: 300, easing: "cubic-bezier(.2,.8,.3,1)" });
   }
   function squash() {
@@ -618,8 +735,8 @@ const Rally = (() => {
 
   async function play() {
     measure();
-    if (!MOTION) { placePads(PAD_F2); place(...REST); return; }
-    placePads(PAD_F);
+    if (!MOTION) { placePads(true); place(...REST); return; }
+    placePads(false);
     const my = ++token; running = true;
     replay.hidden = true; ball.classList.remove("tappable");
     let spin = 0;
@@ -627,10 +744,9 @@ const Rally = (() => {
     await new Promise(r => setTimeout(r, 380));
     for (const s of SHOTS) {
       if (my !== token) return;
-      if (s.hit === "near") { Sound.hit(); swing(padN, PAD_N, -16, -1); }
-      if (s.hit === "far") { Sound.hit(); swing(padF, PAD_F, 14, 1); }
-      if (s.hit === "far2") { Sound.hit(); swing(padF, PAD_F2, 14, 1); }
-      if (s.farMoves) moveFarUp(s.dur + 600);
+      if (s.hit) { Sound.hit(); swing(s.hit); }
+      if (s.move) move(...s.move);
+      if (s.whiff) setTimeout(() => { if (my === token) swing("near"); }, s.dur * 0.45);
       const N = Math.max(6, Math.round(s.dur / 50));
       const H = Math.max(0, s.peak - (s.from[2] + s.to[2]) / 2);
       const bk = [], sk = [];
@@ -656,13 +772,14 @@ const Rally = (() => {
 
   function init() {
     measure();
-    if (MOTION) { placePads(PAD_F); place(...SHOTS[0].from); } else { placePads(PAD_F2); place(...REST); }
-    replay.addEventListener("click", () => { Sound.unlock(); play(); });
-    ball.addEventListener("pointerdown", () => { if (!running) { Sound.unlock(); play(); } });
+    if (MOTION) { placePads(false); place(...SHOTS[0].from); } else { placePads(true); place(...REST); }
+    // a tap on the ball or "Replay" is a deliberate ask for sound, so it works on a silenced iPhone
+    replay.addEventListener("click", () => { Sound.boost(); play(); });
+    ball.addEventListener("click", () => { if (!running) { Sound.boost(); play(); } });
     let rt;
-    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (!running) { measure(); placePads(farAt); place(...REST); } }, 150); });
+    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (!running) { measure(); setPad(pads.near, pads.near.at); setPad(pads.far, pads.far.at); place(...REST); } }, 150); });
   }
-  return { init, play, get running() { return running; } };
+  return { init, play, get running() { return running; }, duration: SHOTS.reduce((a, s) => a + s.dur, 380) };
 })();
 
 // ── Scroll: sidelines draw, scoreboards flip, the dribble ball hops ───────
@@ -716,7 +833,7 @@ const Dribble = (() => {
   function measure() {
     lines = [];
     const sy = scrollY;
-    document.querySelectorAll("#board .box, #board .zone-head, #court").forEach(el => {
+    document.querySelectorAll("#board .box, #board .row, #board .zone-head, #court").forEach(el => {
       const r = el.getBoundingClientRect();
       if (!r.height) return;
       lines.push(r.top + sy);
@@ -800,22 +917,87 @@ function setView(v, { scroll = true } = {}) {
   if (v === "calendar") renderCalendar();
   if (scroll) scrollTo({ top: 0 });
   Dribble.show(!isList || heroOut);
+  updateTitle();
   requestAnimationFrame(() => { Dribble.measure(); updateDraw(); });
 }
-const viewFromHash = () => location.hash === "#/calendar" ? "calendar" : location.hash === "#/about" ? "about" : "list";
+
+// ── The address bar: every view, filter and layout lives in the URL ──────
+// e.g. /?state=penang  ·  /?view=calendar&level=novice  ·  /?month=2027-01&layout=list
+const slug = s => (s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const LEVEL_ALIAS = { novice: "novice", intermediate: "intermediate", inter: "intermediate", advanced: "advanced", adv: "advanced", open: "open" };
+const LEVEL_NAME = { novice: "Novice", intermediate: "Intermediate", advanced: "Advanced", open: "Open" };
+let pendingState = "";            // a state slug from the URL, matched once the sheet has loaded
+
+function storedLayout() { try { return localStorage.getItem("pb-layout") === "list" ? "list" : "board"; } catch { return "board"; } }
+function knownStates() { return [...new Set(allTournaments.map(t => (t.State || "").trim()).filter(Boolean))]; }
+function resolveState() {
+  if (!allTournaments.length) return;
+  stateFilter = pendingState ? (knownStates().find(s => slug(s) === pendingState) || "") : "";
+}
+
+// Reads the URL into the filters and returns the view to show.
+function readURL() {
+  const p = new URLSearchParams(location.search);
+  let v = p.get("view") || (location.hash === "#/calendar" ? "calendar" : location.hash === "#/about" ? "about" : "list");
+  if (!["list", "calendar", "about"].includes(v)) v = "list";
+  pendingState = slug(p.get("state"));
+  resolveState();
+  const m = p.get("month") || "";
+  monthFilter = /^\d{4}-\d{2}$/.test(m) ? m : "";
+  skillFilters.clear();
+  (p.get("level") || "").split(",").forEach(l => { const k = LEVEL_ALIAS[l.trim().toLowerCase()]; if (k) skillFilters.add(k); });
+  sortMode = ["deadline", "prize"].includes(p.get("sort")) ? p.get("sort") : "date";
+  searchQuery = (p.get("q") || "").trim().toLowerCase();
+  const lay = p.get("layout");
+  layout = lay === "list" || lay === "board" ? lay : storedLayout();
+  return v;
+}
+
+function urlFor(v = view) {
+  const q = [];
+  if (v !== "list") q.push("view=" + v);
+  const st = stateFilter ? slug(stateFilter) : (!allTournaments.length ? pendingState : "");
+  if (st) q.push("state=" + st);
+  if (monthFilter) q.push("month=" + monthFilter);
+  if (skillFilters.size) q.push("level=" + ["novice", "intermediate", "advanced", "open"].filter(k => skillFilters.has(k)).join(","));
+  if (sortMode !== "date") q.push("sort=" + sortMode);
+  if (searchQuery) q.push("q=" + encodeURIComponent(searchQuery));
+  if (layout === "list") q.push("layout=list");
+  return location.pathname + (q.length ? "?" + q.join("&") : "");
+}
+function writeURL(push = false) {
+  const next = urlFor();
+  if (next !== location.pathname + location.search || location.hash) history[push ? "pushState" : "replaceState"](null, "", next);
+  for (const [k, id] of Object.entries({ list: "nav-home", calendar: "nav-calendar", about: "nav-about" })) $(id).href = urlFor(k);
+  updateTitle();
+}
+function updateTitle() {
+  const base = "MyTournament.PB";
+  if (view === "about") { document.title = `About · ${base}`; return; }
+  const lv = ["novice", "intermediate", "advanced", "open"].filter(k => skillFilters.has(k)).map(k => LEVEL_NAME[k]).join(" & ");
+  const mo = monthFilter ? `${MONTHS[+monthFilter.slice(5) - 1]} ${monthFilter.slice(0, 4)}` : "";
+  if (!lv && !stateFilter && !mo && view === "list") { document.title = `${base} · Malaysia pickleball calendar`; return; }
+  const what = `${lv ? lv + " p" : "P"}ickleball tournaments in ${stateFilter || "Malaysia"}${mo ? ", " + mo : ""}`;
+  document.title = `${view === "calendar" ? "Calendar · " : ""}${what} · ${base}`;
+}
+function shareView() {
+  const url = location.href, title = document.title;
+  if (navigator.share) navigator.share({ title, url }).catch(() => {});
+  else navigator.clipboard.writeText(url).then(() => toast("Link copied")).catch(() => toast("Couldn't copy. Try again."));
+}
 
 function jumpTo(id, { smooth = true } = {}) {
-  if (view !== "list") setView("list", { scroll: false });
-  if (location.hash.startsWith("#/")) history.replaceState(null, "", "#/");
+  if (view !== "list") { setView("list", { scroll: false }); writeURL(true); }
   let el = $(id);
   if (!el) {
     clearFilters();
     for (const k in sectionCollapsed) sectionCollapsed[k] = false;
     renderList();
+    writeURL(false);
     el = $(id);
   }
   if (!el) return;
-  const body = el.closest(".boxes");
+  const body = el.closest(".boxes, .rows");
   if (body && body.hidden) body.hidden = false;
   const glide = smooth && MOTION;
   el.scrollIntoView({ behavior: glide ? "smooth" : "auto", block: "center" });
@@ -840,15 +1022,18 @@ function syncFilterUI() {
   const q = $("q");
   if (q.value.trim().toLowerCase() !== searchQuery) q.value = searchQuery;
   $("q-clear").hidden = !searchQuery;
+  document.querySelectorAll(".ls-btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.layout === layout)));
 }
 function clearFilters() {
-  skillFilters.clear(); monthFilter = ""; stateFilter = ""; searchQuery = ""; sortMode = "date";
+  skillFilters.clear(); monthFilter = ""; stateFilter = ""; pendingState = ""; searchQuery = ""; sortMode = "date";
   syncFilterUI();
 }
 function rerender() {
   syncFilterUI();
   if (view === "calendar") { renderCalendar(); Dribble.measure(); } else renderList();
 }
+// a filter changed: redraw and put it in the address bar
+function commit() { rerender(); writeURL(false); }
 
 // ── Share & toast ─────────────────────────────────────────────────────────
 function handleShare(t) {
@@ -866,29 +1051,6 @@ function toast(msg) {
   el._t = setTimeout(() => el.classList.remove("visible"), 2800);
 }
 
-// ── AI notes (About) ──────────────────────────────────────────────────────
-async function loadAiNotes() {
-  const el = $("ai-notes");
-  const say = text => { el.textContent = ""; const p = document.createElement("p"); p.textContent = text; el.appendChild(p); };
-  try {
-    const res = await fetch(AI_NOTES_URL, { cache: "no-cache" });
-    if (!res.ok) throw new Error(res.status);
-    const data = await res.json();
-    const notes = Array.isArray(data.notes) ? data.notes : [];
-    if (!notes.length) { say("We're building this: the first reviewed notes will appear here."); return; }
-    el.textContent = "";
-    for (const n of notes.slice(-6).reverse()) {
-      const card = document.createElement("div"); card.className = "ai-note";
-      const h = document.createElement("div"); h.className = "ai-note-name"; h.textContent = n.name || "";
-      const p = document.createElement("div"); p.className = "ai-note-text"; p.textContent = n.note || "";
-      card.append(h, p); el.appendChild(card);
-    }
-    const f = document.createElement("p"); f.className = "ai-note-foot";
-    f.textContent = `Drafted by Claude, reviewed by a person. Last updated ${data.updated || "—"}.`;
-    el.appendChild(f);
-  } catch { say("Notes are unavailable right now."); }
-}
-
 // ── Wiring ────────────────────────────────────────────────────────────────
 let heroOut = false;
 function wire() {
@@ -899,23 +1061,51 @@ function wire() {
   };
   ["pointerdown", "keydown", "touchend", "click"].forEach(ev => addEventListener(ev, unlock, true));
   const sb = $("sound");
-  const syncSound = () => { sb.setAttribute("aria-pressed", String(!Sound.muted)); sb.querySelector(".sound-l").textContent = Sound.muted ? "Muted" : "Sound"; sb.setAttribute("aria-label", Sound.muted ? "Sound is off. Turn sound on" : "Sound is on. Mute"); };
-  sb.addEventListener("click", () => { Sound.setMuted(!Sound.muted); syncSound(); Sound.tock(); });
+  const syncSound = () => { sb.setAttribute("aria-pressed", String(!Sound.muted)); sb.querySelector(".sound-l").textContent = Sound.muted ? "Sound off" : "Sound on"; sb.setAttribute("aria-label", Sound.muted ? "Sound is off. Turn sound on" : "Sound is on. Mute"); };
+  sb.addEventListener("click", () => {
+    // On an iPhone the first press makes sure you can hear it (even on silent) instead of muting
+    if (Sound.needsBoost) { Sound.boost().then(() => Sound.hit()); toast("Sound on"); return; }
+    const p = Sound.setMuted(!Sound.muted); syncSound();
+    if (!Sound.muted) p.then(() => Sound.hit());
+  });
   syncSound();
 
   const q = $("q");
-  q.addEventListener("input", () => { searchQuery = q.value.trim().toLowerCase(); rerender(); });
-  $("q-clear").addEventListener("click", () => { q.value = ""; searchQuery = ""; rerender(); q.focus(); });
+  let qt;
+  q.addEventListener("input", () => { searchQuery = q.value.trim().toLowerCase(); rerender(); clearTimeout(qt); qt = setTimeout(() => writeURL(false), 350); });
+  $("q-clear").addEventListener("click", () => { q.value = ""; searchQuery = ""; commit(); q.focus(); });
   document.querySelectorAll(".lvl-btn").forEach(b => b.addEventListener("click", () => {
     const k = b.dataset.skill;
     skillFilters.has(k) ? skillFilters.delete(k) : skillFilters.add(k);
     Sound.tock();
-    rerender();
+    commit();
   }));
-  $("f-state").addEventListener("change", e => { stateFilter = e.target.value; rerender(); });
-  $("f-month").addEventListener("change", e => { monthFilter = e.target.value; rerender(); });
-  $("f-sort").addEventListener("change", e => { sortMode = e.target.value; rerender(); });
-  $("clear-all").addEventListener("click", () => { clearFilters(); rerender(); });
+  $("f-state").addEventListener("change", e => { stateFilter = e.target.value; pendingState = slug(stateFilter); commit(); });
+  $("f-month").addEventListener("change", e => { monthFilter = e.target.value; commit(); });
+  $("f-sort").addEventListener("change", e => { sortMode = e.target.value; commit(); });
+  $("clear-all").addEventListener("click", () => { clearFilters(); commit(); });
+  document.querySelectorAll(".ls-btn").forEach(b => b.addEventListener("click", () => {
+    if (layout === b.dataset.layout) return;
+    layout = b.dataset.layout;
+    try { localStorage.setItem("pb-layout", layout); } catch {}
+    Sound.tock();
+    commit();
+  }));
+  $("share-view").addEventListener("click", shareView);
+
+  // tabs are real links; JS keeps the filters and swaps the view without a reload
+  document.querySelectorAll(".view-tab").forEach(a => a.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    const v = a.id === "nav-calendar" ? "calendar" : a.id === "nav-about" ? "about" : "list";
+    if (v === view) { scrollTo({ top: 0, behavior: MOTION ? "smooth" : "auto" }); return; }
+    setView(v);
+    writeURL(true);
+    if (v !== "about") rerender();
+  }));
+  // back / forward
+  const fromURL = () => { const v = readURL(); syncFilterUI(); setView(v, { scroll: false }); rerender(); writeURL(false); };
+  addEventListener("popstate", fromURL);
 
   document.addEventListener("click", e => {
     const tog = e.target.closest(".zone-toggle");
@@ -935,7 +1125,7 @@ function wire() {
     if (j) { e.preventDefault(); jumpTo(j.dataset.jump); }
   });
 
-  addEventListener("hashchange", () => { if (location.hash.startsWith("#/")) setView(viewFromHash()); });
+  addEventListener("hashchange", () => { if (location.hash.startsWith("#/")) fromURL(); });   // old #/calendar links
   addEventListener("scroll", onScroll, { passive: true });
   let rt;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { Dribble.layout(); updateDraw(); }, 150); });
@@ -951,15 +1141,19 @@ async function init() {
   wire();
   Rally.init();
   Dribble.layout();
-  loadAiNotes();
-  setView(viewFromHash(), { scroll: false });
+  const v = readURL();
+  syncFilterUI();
+  setView(v, { scroll: false });
   setTimeout(() => Rally.play(), 450);
   try {
     allTournaments = await fetchTournaments();
     sectionCollapsed.past = allTournaments.filter(t => !t.isPast).length >= 4;
     buildSelects();
+    resolveState();
     renderHero(allTournaments);
     rerender();
+    if (location.hash.startsWith("#/") || (pendingState && !stateFilter)) writeURL(false);   // tidy old or unknown links
+    else { updateTitle(); for (const [k, id] of Object.entries({ list: "nav-home", calendar: "nav-calendar", about: "nav-about" })) $(id).href = urlFor(k); }
     observeFlips();
     const today = todayMYT();
     $("footer-stats").innerHTML = `${shortDate(today)} ${today.slice(0, 4)}<span class="sep"></span>${plural(allTournaments.length, "verified event")}`;

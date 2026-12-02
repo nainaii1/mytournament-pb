@@ -66,6 +66,8 @@
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.6" fill="currentColor"/></symbol>
   <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.3"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.3"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.3"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.3"/></symbol>
+  <symbol id="i-rows" viewBox="0 0 24 24"><path d="M3.5 6h17M3.5 12h17M3.5 18h17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
   <symbol id="i-mark" viewBox="0 0 500 500"><line x1="80" y1="175" x2="390" y2="175" stroke="currentColor" stroke-width="40" stroke-linecap="round"/><line x1="80" y1="268" x2="290" y2="268" stroke="currentColor" stroke-width="40" stroke-linecap="round" opacity=".72"/><line x1="80" y1="362" x2="330" y2="362" stroke="currentColor" stroke-width="40" stroke-linecap="round" opacity=".5"/><circle cx="400" cy="362" r="54" fill="#F0A500"/></symbol>
 </svg>
 
@@ -78,9 +80,9 @@
       <span class="brand-name">MyTournament<b>.PB</b></span>
     </a>
     <nav class="views" aria-label="Views">
-      <a class="view-tab" id="nav-home" href="#/" aria-current="page"><svg class="vt-i" aria-hidden="true"><use href="#i-list"/></svg>Tournaments</a>
-      <a class="view-tab" id="nav-calendar" href="#/calendar"><svg class="vt-i" aria-hidden="true"><use href="#i-cal"/></svg>Calendar</a>
-      <a class="view-tab" id="nav-about" href="#/about"><svg class="vt-i" aria-hidden="true"><use href="#i-info"/></svg>About</a>
+      <a class="view-tab" id="nav-home" href="/" aria-current="page"><svg class="vt-i" aria-hidden="true"><use href="#i-list"/></svg>Tournaments</a>
+      <a class="view-tab" id="nav-calendar" href="/?view=calendar"><svg class="vt-i" aria-hidden="true"><use href="#i-cal"/></svg>Calendar</a>
+      <a class="view-tab" id="nav-about" href="/?view=about"><svg class="vt-i" aria-hidden="true"><use href="#i-info"/></svg>About</a>
     </nav>
     <button class="sound" id="sound" type="button" aria-pressed="true">
       <svg class="i on" aria-hidden="true"><use href="#i-sound"/></svg><svg class="i off" aria-hidden="true"><use href="#i-mute"/></svg>
@@ -138,7 +140,7 @@
       <label class="where">
         <span class="sr-only">Search tournaments</span>
         <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="q" type="search" placeholder="Find an event, venue or organiser" autocomplete="off" spellcheck="false">
+        <input id="q" type="search" placeholder="Search events, venues, organisers" autocomplete="off" spellcheck="false">
         <button class="where-clear" id="q-clear" type="button" hidden aria-label="Clear search"><svg class="i"><use href="#i-x"/></svg></button>
       </label>
       <div class="levels" role="group" aria-label="Your level, singles DUPR">
@@ -152,9 +154,14 @@
         <label class="sel"><span class="sr-only">Month</span><select id="f-month"><option value="">Any month</option></select><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></label>
         <label class="sel"><span class="sr-only">Sort</span><select id="f-sort"><option value="date">By date</option><option value="deadline">By deadline</option><option value="prize">By prize</option></select><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></label>
       </div>
+      <div class="layout-sw" role="group" aria-label="Layout">
+        <button class="ls-btn" type="button" data-layout="board" aria-pressed="true" title="Board"><svg class="i" aria-hidden="true"><use href="#i-board"/></svg><span>Board</span></button>
+        <button class="ls-btn" type="button" data-layout="list" aria-pressed="false" title="List"><svg class="i" aria-hidden="true"><use href="#i-rows"/></svg><span>List</span></button>
+      </div>
       <div class="tally-row">
         <p class="tally" id="tally" aria-live="polite"></p>
-        <button class="clear-all" id="clear-all" type="button" hidden>Clear filters</button>
+        <button class="clear-all" id="clear-all" type="button" hidden>Clear<span class="cl-more"> filters</span></button>
+        <button class="share-view" id="share-view" type="button" title="Share this list" aria-label="Share this list"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span>Share</span></button>
       </div>
     </div>
   </div>
@@ -181,15 +188,15 @@
   <!-- ABOUT -->
   <section class="wrap about" id="about-view" hidden aria-labelledby="about-h">
     <div class="about-court">
-      <h2 id="about-h" class="about-h">We stalk tournaments so you don't have to.</h2>
+      <h2 id="about-h" class="about-h">The group-chat admin who actually checks.</h2>
       <div class="about-cols">
-        <p>MyTournament.PB is an independent pickleball tournament calendar for Malaysian players. We're not a platform, not an organizer, not affiliated with anyone — just a fellow player who got tired of checking several different apps every week.</p>
-        <p>We go by Admin PB. The invisible group-chat admin who checks Sportssync and Baseline so you don't have to.</p>
+        <p>Every week, someone in the group asks: “Got tournament this weekend or not?” Then come 40 replies, three screenshots and a registration link that closed on Tuesday. MyTournament.PB is the one place that answers properly.</p>
+        <p>Behind it is Admin PB: a fellow player, not an organiser, not a platform, not affiliated with anyone. Admin PB goes through Sportssync and Baseline every week, so your evenings go to the court instead of the apps.</p>
       </div>
     </div>
 
     <div class="how" aria-labelledby="how-h">
-      <h2 class="how-h" id="how-h">How it works: serve, return, third shot.</h2>
+      <h2 class="how-h" id="how-h">How a tournament gets on court: serve, return, third shot.</h2>
       <svg class="how-court" viewBox="-2 -2 48 24" aria-hidden="true">
         <rect x="0" y="0" width="44" height="20" class="hc-court"/>
         <rect x="15" y="0" width="14" height="20" class="hc-kitchen"/>
@@ -201,27 +208,27 @@
         <g class="hc-stop hc-end"><circle cx="25" cy="9" r="1.4"/><text x="25" y="9.55">3</text></g>
       </svg>
       <ol class="how-steps">
-        <li><b>Serve · weekly scan.</b> Every week we check Sportssync and Baseline for new tournaments.</li>
-        <li><b>Return · verify &amp; list.</b> We check dates, prizes, entry fees, and registration links before anything goes live.</li>
-        <li><b>Third shot · track deadlines.</b> We update registration deadlines as they close so you always know what's still open.</li>
+        <li><b>Serve · the weekly sweep.</b> Every week, Sportssync and Baseline get combed for anything new.</li>
+        <li><b>Return · the fact check.</b> Dates, venue, entry fee, prize pool, levels and the registration link are checked against the event's own page. If it can't be confirmed, it doesn't go up.</li>
+        <li><b>Third shot · the deadline watch.</b> Deadlines are followed until they close, so the kitchen only ever shows what you can still enter this week.</li>
       </ol>
     </div>
 
     <div class="about-pair">
       <div class="panel">
-        <h2 class="panel-h">Claude drafts. A person checks.</h2>
-        <p>When a new tournament listing comes in, Claude (by Anthropic) pulls out the key details and drafts a short note for players, using only the facts in the listing. Nothing goes on this site until a person has reviewed it against the source.</p>
-        <div id="ai-notes" class="ai-notes" aria-live="polite"><p>Loading notes…</p></div>
+        <h2 class="panel-h">Can join ah?</h2>
+        <p>Every listing shows its level the way players talk about it: Novice under 3.0 DUPR, Intermediate under 3.5, Advanced under 4.0, Open with no cap, plus combined caps for pairs. One look tells you whether you and your partner fit.</p>
       </div>
       <div class="panel">
-        <h2 class="panel-h">Free for players.</h2>
-        <p>MyTournament.PB is built for Malaysian pickleball players who are tired of checking several platforms for the same events. Listing is free for organisers and always will be.</p>
-        <p>Planned, not live yet: optional featured listings that organisers can pay for, and affiliate links for gear later on. Accuracy is never for sale, and featured events will always be labelled.</p>
+        <h2 class="panel-h">Free to use. Always.</h2>
+        <p>No sign-up, no app to download, no paywall. Organisers list for free too, and always will.</p>
+        <p>If paid extras ever arrive, like a featured spot for an event, they'll be clearly labelled. Accuracy is never for sale.</p>
       </div>
     </div>
 
     <div class="say-hi" aria-labelledby="hi-h">
-      <h2 class="hi-h" id="hi-h">Say hi.</h2>
+      <h2 class="hi-h" id="hi-h">Come lepak with us.</h2>
+      <p class="hi-p">Spotted a wrong date, or a tournament that's missing? Tell Admin PB.</p>
       <ul class="hi-links">
         <li><a href="https://instagram.com/mytournament.pb" target="_blank" rel="noopener"><span>Instagram</span><em>@mytournament.pb</em><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li>
         <li><a href="https://facebook.com/mytournamentpb" target="_blank" rel="noopener"><span>Facebook</span><em>@mytournamentpb</em><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li>
