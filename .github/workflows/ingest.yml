@@ -1,10 +1,9 @@
 name: Tournament ingestion (Claude)
 
-# Weekly (Mondays 09:00 MYT) or on demand. It never publishes directly:
-# it opens a pull request, and merging that PR is the human review.
+# Manual dispatch only. Monday cron disabled on 2 Dec 2026 (ANTHROPIC_API_KEY
+# was never added and automated Mon/Thu Sportssync + Baseline scans now run via
+# scheduled browser + Google Sheets automation).
 on:
-  schedule:
-    - cron: "0 1 * * 1"
   workflow_dispatch:
 
 permissions:
