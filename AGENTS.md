@@ -180,8 +180,9 @@ Suggestions only. Check with Mike before starting any of these.
   Tokens, components, motion and sound rules are in `DESIGN.md`; read it before any
   visual change. Brand Court Green `#1A6B4A` is the playing surface, Rally Amber
   `#F0A500` is the ball, the kitchen line and the Register button.
-- Font: **Archivo** (expanded black for headlines and scoreboard digits). Sora and
-  DM Sans are still the social/carousel fonts in the brand kit, not the website's.
+- Font: **Archivo** everywhere (expanded black for headlines and scoreboard digits).
+  Sora and DM Sans are retired. Brand Spec v4.0 in `brand/brand-guidelines.md`
+  applies Centre Court to social and print as well.
 - Logo: the "Court Mark", three stacked lines with an amber ball. Master file
   `brand/assets/court_mark_500.svg`; site copy `assets/logo.svg`.
 - Voice: "Admin PB", the group-chat admin who checks every platform so players don't

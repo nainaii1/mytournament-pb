@@ -1,4 +1,10 @@
-# MyTournament.PB — Brand Spec v3.0
+# MyTournament.PB — Brand Spec v4.0 "Centre Court"
+
+> **v4.0 (2 Dec 2026):** the visual system is now **Centre Court**, the language of the
+> live website: everything looks like a pickleball court seen from above. Sections 05,
+> 06, 09 and 12 are rewritten; the full web spec is `DESIGN.md`. Persona, voice,
+> franchises and data rules are unchanged. Social posting is paused (see AGENTS.md),
+> so the content sections are kept as reference.
 
 **The tournament plug for Malaysian pickleball.**
 *Updated May 15, 2026 · 5 posts live · 12 followers · streak 1/3*
@@ -7,7 +13,7 @@
 
 ## QUICK PASTE (for any AI tool)
 
-> MyTournament.PB is a faceless Malaysian pickleball tournament calendar brand. The persona is Admin PB — the invisible group-chat admin who checks Sportssync, Baseline, SWP, and Reclub every Monday and Thursday so players don't have to. English-first with natural Malaysian flavour. Voice: direct, useful, slightly cheeky, never corporate. Gen Z like. Visual system: Court Green #1A6B4A primary, Rally Amber #F0A500 accent-only, Sora + DM Sans, 1080×1350 portrait carousels, Court Mark logo (3 stacked lines + amber ball). Every post delivery must include: slides, IG caption + hashtags, 3 IG stories, Threads post, Facebook post. Active channels: Instagram · Facebook · Threads. Website not yet live — building after 3-streak complete.
+> MyTournament.PB is a faceless Malaysian pickleball tournament calendar brand. The persona is Admin PB — the invisible group-chat admin who checks Sportssync, Baseline, SWP, and Reclub every Monday and Thursday so players don't have to. English-first with natural Malaysian flavour. Voice: direct, useful, slightly cheeky, never corporate. Gen Z like. Visual system "Centre Court": a pickleball court seen from above. Dark green surround #0E2A20, Court Green #1A6B4A surface, white court lines #F4F6F1, Rally Amber #F0A500 = the ball and the one main action, flip-scoreboard numbers, Archivo (Expanded Black for headlines), Court Mark logo (3 stacked lines + amber ball). 1080×1350 portrait carousels. Every post delivery must include: slides, IG caption + hashtags, 3 IG stories, Threads post, Facebook post. Active channels: Instagram · Facebook · Threads. Website live at mytournamentpb.com.
 
 ---
 
@@ -188,40 +194,65 @@ Stats, top picks, best value, most expensive, biggest prize pool. Highly shareab
 
 ---
 
-## 05 — VISUAL SYSTEM
+## 05 — VISUAL SYSTEM: CENTRE COURT
+
+**The idea:** the page (or slide) is one pickleball court seen from above. Structure
+comes from real court geometry, not from cards and chips.
+
+| Court part | Job |
+|---|---|
+| Surround (out of bounds) | Background, header, footer, anything that isn't a tournament |
+| Playing surface | Where tournaments live |
+| Kitchen + amber kitchen line | What closes this week ("In the kitchen") |
+| Net (white tape, dark mesh) | Search and filters |
+| Centre line | Splits two columns of events |
+| Behind the baseline | Finished events ("Recently played"), greyed |
+| Flip scoreboard | Every important number: days left, counts |
+| The ball | The one action that matters, and the brand's motion |
 
 ### Color palette
 
 | Name | Hex | Usage |
 |---|---|---|
-| **Court Green** | `#1A6B4A` | Primary — all carousel covers, headers, buttons |
-| **Rally Amber** | `#F0A500` | Accent ONLY — logo ball, THE PICK tag, slide numbers, urgency strips, sticker pills |
-| **Deep Court** | `#0D1F1A` | Dark bg — urgency posts, feature slides, closing soon |
-| **Mint Wash** | `#E8F5EF` | Light card surfaces, dividers |
-| **Off White** | `#F5F5F0` | Data slides, list slides, page backgrounds |
-| **Mid Green** | `#6BAF8C` | Secondary text, admin notes, muted labels, footer handles |
+| **Surround** | `#0E2A20` | Ground: page and slide backgrounds |
+| **Court Green** | `#1A6B4A` | Playing surface, panels, covers |
+| **Kitchen** | `#1F7350` | The "closing this week" zone |
+| **Line White** | `#F4F6F1` | Court lines (2–4px), primary text on green |
+| **Line 2** | `#DCECE2` | Secondary text on green (≥4.8:1) |
+| **Ink 2** | `#A9C2B5` | Secondary text on surround (≥8:1) |
+| **Rally Amber** | `#F0A500` | The ball, the kitchen line, Register / Submit buttons, focus rings |
+| **Scoreboard card** | `#F7F7F2` | Flip cards with black digits |
 
-**Amber rules:**
-- Appears maximum once per slide (excluding logo ball)
-- Never used as body text
-- Never as a full background except on Closing Soon slides
-- Used for: slide number "01", THE PICK tag, CLOSING SOON tag, FEATURED tag, logo ball
-
-**Cover rule:** All carousel cover slides = Court Green. Deep Court only for urgency/Closing Soon posts.
+**Amber rules:** amber is the ball. Use it for one thing per frame (the ball, the
+kitchen line or the main action). Never body text, never a background wash.
 
 ### Typography
 
-| Use | Font | Weight |
+| Use | Font | Setting |
 |---|---|---|
-| Slide hooks, hero stats | Sora | 800 ExtraBold |
-| Section headings | Sora | 700 Bold |
-| Body, details, captions | DM Sans | 400–600 |
-| Admin notes | DM Sans Italic | 400–500 |
-| Slide number "01" | Sora | 800 |
+| Headlines, court-painted lettering | Archivo | 900, Expanded (`font-stretch` 118–125%) |
+| Scoreboard numbers | Archivo | 900, `font-stretch` 112%, black on white cards |
+| Section headings | Archivo | 900, Expanded, 24–40px |
+| Body, captions, Malay text | Archivo | 400–800, normal width |
+| Admin notes | Archivo Italic | 600 |
 
-**Sora:** headings and English display text only.
-**DM Sans:** all body text, Malay text, captions, labels.
-**Never mix more than these two fonts on a slide.**
+One family only. Tabular numbers everywhere. Sentence case; no letter-spaced
+all-caps labels.
+
+### Shapes and lines
+- **Court lines, not boxes.** A tournament is an outline drawn on the surface
+  (3px white, square-ish corners), never a filled card with a shadow.
+- Line states: white = open, amber = closing this week, dashed = registration
+  closed, grey = played.
+- Pills (fully rounded) are for actions only: amber = primary, outlined = secondary.
+- Real court proportions when a court is drawn: 20 × 44 ft, 7 ft kitchen.
+
+### Motion and sound
+- The ball moves on real arcs with a shadow and a squash on landing; paddles swing.
+- Numbers flip once into place; lines draw as you scroll; nothing loops forever.
+- Sound is a short synthesised "pock". It plays only after the viewer taps, and
+  they can always mute it.
+- Respect "reduce motion": a still court with the ball at rest.
 
 ### The Court Mark Logo
 
@@ -256,9 +287,10 @@ Use this file for: IG profile pic · Facebook · TikTok · Threads · any square
 ### Carousel slide chrome
 
 Every slide has:
-- **Slide number** top-left: amber `01`, Sora Bold 54px
-- **Section label** beside number: all-caps letter-spaced DM Sans 22px, colour varies by bg
-- **Footer** centred: `@mytournament.pb`, DM Sans 24px
+- **Slide number** top-left: amber `01`, Archivo Expanded Black 54px
+- **Section label** beside number: Archivo Bold 22px, sentence case
+- **Footer** centred: `@mytournament.pb`, Archivo 24px
+- **Ground:** Surround, with the content on a Court Green panel bounded by court lines
 
 **Canvas:** 1080×1350px portrait PNG
 **Padding:** 80px outer margin on all sides
@@ -267,22 +299,22 @@ Every slide has:
 ### Gen Z layout devices
 
 **A. Bold hook slides**
-First slide is always a hook. Big Sora 800, often 130–150px. Single thought. Examples:
+First slide is always a hook. Archivo Expanded Black, often 130–150px, painted on the court. Single thought. Examples:
 - "May's not done."
 - "KL is the centre of pickleball in Asia."
 - "Road trip. This weekend."
 
 **B. Sticker tags / pills**
-Small amber rounded rectangles, top-left. Letter-spaced uppercase DM Sans Bold 22px.
+White line-tape outlines (amber for urgency), top-left. Archivo Bold 22px, sentence case.
 - `THE PICK` · `FEATURED` · `CLOSING SOON` · `LIVE NOW` · `NEW`
 
 **C. Admin notes**
-Italic Mid Green DM Sans bottom of slide, prefixed `admin note:`
+Archivo Italic in Line 2 at the bottom of the slide, prefixed `admin note:`
 - *admin note: reg is closed. but you can still watch.*
 - *admin note: 6 slots left. that's it.*
 
 **D. Urgency labels**
-Amber strip or amber pill. White text. Reserved for Closing Soon posts.
+The kitchen: a lighter Kitchen panel under an amber kitchen line, with flip-card day counts. Reserved for Closing Soon posts.
 
 **E. Platform source pills**
 On every tournament list slide, each row shows a colour-coded pill identifying where to register:
@@ -304,42 +336,38 @@ Last slide of every carousel:
 
 | ❌ Drop | ✅ Use instead |
 |---|---|
-| Drop shadows, gradients | Flat color, sharp edges |
-| Stock photos of generic athletes | Pure typography + color |
-| Multiple fonts per slide | Sora + DM Sans only |
+| Drop shadows, gradients, glass | Flat surfaces, a sand grain at most |
+| Stock photos of generic athletes | The court, the ball, the paddle, typography |
+| Multiple fonts per slide | Archivo only |
+| Filled cards, chip soup | Court-line outlines, line-tape labels |
 | Centered everything | Left-align body, center hero stats only |
 | Emoji clusters | One emoji per line max |
 | "Swipe →" arrows | Trust the audience |
-| Decorative court line illustrations | Court Mark logo only |
+| Court lines as decoration | Court lines that carry structure (zones, columns, states) |
 
 ---
 
-## 06 — TOURNAMENT CARD (slides + website)
+## 06 — TOURNAMENT BOX (website + slides)
 
 ```
-┌──────────────────────────────────────────────────┐
-│  [THE PICK]                         [SELANGOR]   │
-│                                                   │
-│  Tournament Name                                  │
-│  [Platform pill]  RM Prize · Entry Fee            │
-│                                                   │
-│  📅 May 23–24                                    │
-│  📍 GPA @ Subang                                 │
-│  💰 RM26,000 prize pool                          │
-│                                                   │
-│  ────────────────────────────                    │
-│  Closes 15 May  ·  Register →                    │
-│                                                   │
-│  admin note: SLATE = 2000pts. 6 slots left.      │
-└──────────────────────────────────────────────────┘
+┌───────────────────────────────────────────── 3px court line ┐
+│  Sat   P3 35+ Mix Doubles Tournament               ┌───┐    │
+│   5    KV  P3 Kuchai Lama, Klang Valley            │ 1 │    │
+│  Dec                                               └───┘    │
+│        [Inter comb. 6.599]   Mixed Doubles      day left    │
+│        (35+)                                 Closes Thu 3 Dec│
+│        ─────────────────────────────────────────────────    │
+│        Entry RM200/team   Prize pool RM1,950   (Register ↗) │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 **Rules:**
-- Tournament name: Sora Bold 20–48pt depending on context
-- All other text: DM Sans
-- Platform pill on every tournament row
-- Admin note appears only when there's something genuinely useful
-- Reg closed: show "Registration closed" in Mid Green, dim card to 60% opacity, hide register link
+- Outline only (white / amber / dashed / grey by state). No fill, no shadow.
+- Name in Archivo 800; date stacked on the left; flip-card countdown top-right.
+- Levels as line-tape labels in DUPR terms; age groups as small white pills.
+- Register = the amber pill; Share = outlined circle.
+- Registration closed: dashed outline, "Reg closed" card, "View event" outlined.
+- A compact **List row** carries the same facts on one line (website Board/List switch).
 
 ---
 
@@ -409,28 +437,19 @@ DM on IG →
 
 ---
 
-## 09 — WEBSITE (PHASE 0 — not yet built)
+## 09 — WEBSITE (live)
 
-**Build gate:** 3 consecutive Friday posts complete. Target: weekend of May 31–June 1.
+**Live:** mytournamentpb.com · Cloudflare Pages from GitHub `main` · vanilla
+HTML/CSS/JS reading the Google Sheet's gviz feed. Centre Court redesign shipped
+2 Dec 2026 (PRs #16, #17).
 
-**Stack:** Vanilla HTML + CSS + JavaScript. No frameworks. No npm.
-**Data:** Google Sheet → gviz CSV/JSON. Updates on page refresh.
-**Hosting:** Cloudflare Pages (free) at mytournamentpb.com
+**What it does:** list (Board or List layout), calendar ("The season") with every
+deadline marked, About; filters for level, state, month, search and sort; every
+view and filter is in the URL so lists can be shared (`/?state=penang`); `?id=`
+links to one event; rally animation with ball sound.
 
-**Phase 0 — 6 features, nothing else:**
-1. Tournament list (sorted by start date)
-2. State filter dropdown
-3. Week filter chips (This Week / Next Week / All)
-4. Closing Soon amber strip (≤7 days)
-5. Tournament card (all fields + platform pill + register link)
-6. Mobile layout (390px, no overflow)
-
-**Phase 1:** Supabase · category/skill filter
-**Phase 2:** Leaflet.js map pins
-**Phase 3:** Organiser self-submit form · featured listing revenue
-
-**Sheet ID:** `1fBi6Mxz0pY8IFCP9hhLWB_R_i9J7obMEA5YoA6PkpDg`
-**Full build brief:** `MyTournamentPB_WebsiteBrief.md` (saved in project)
+**Specs:** `DESIGN.md` (design system), `PRODUCT.md` (product facts), `AGENTS.md`
+(how to work on it).
 
 ---
 
@@ -478,8 +497,9 @@ DM on IG →
 **Locked (don't change without v4.0):**
 - Brand name, handles, domain
 - Court Mark logo proportions
-- Color palette
-- Typography (Sora + DM Sans)
+- Centre Court design language (surround, court, kitchen, lines, ball)
+- Color palette (section 05)
+- Typography (Archivo, one family)
 - Carousel size (1080×1350)
 - Faceless brand identity
 - Persona (Admin PB)
@@ -501,4 +521,4 @@ DM on IG →
 *Every tournament. One place.*
 *@mytournament.pb · mytournamentpb.com*
 
-**Brand Spec v3.0 · May 15, 2026 · Admin PB era**
+**Brand Spec v4.0 · 2 Dec 2026 · Centre Court**

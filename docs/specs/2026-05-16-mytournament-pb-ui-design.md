@@ -1,5 +1,8 @@
 # MyTournament.PB — UI Design Spec
 
+> **Superseded 2 Dec 2026.** The site now uses the "Centre Court" design language;
+> see `DESIGN.md` at the repo root. This file is kept as history.
+
 **Date:** 2026-05-16
 **Status:** Locked (pending user spec review)
 **Stack:** Vanilla HTML/CSS/JS. No frameworks, no npm, no build tools. Hosted on Cloudflare Pages at `mytournamentpb.com`. Data lives in a published Google Sheet, pulled via gviz CSV.
