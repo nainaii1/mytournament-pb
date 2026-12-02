@@ -2,318 +2,269 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Malaysia's pickleball tournament calendar. Find events, check registration deadlines, and plan your season.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Every Malaysian pickleball tournament in one place. Registration deadlines counted down, checked weekly against each organiser's own page.">
+  <meta name="theme-color" content="#0E2A20">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="MyTournament.PB — Malaysia Pickleball Calendar">
-  <meta property="og:description" content="Every Malaysian pickleball tournament in one place. Dates, venues, fees and registration deadlines.">
+  <meta property="og:title" content="MyTournament.PB: every Malaysian pickleball tournament, one place">
+  <meta property="og:description" content="Dates, venues, fees and registration deadlines for Malaysian pickleball tournaments, checked weekly.">
   <meta property="og:url" content="https://mytournamentpb.com/">
-  <title>MyTournament.PB — Malaysia Pickleball Calendar</title>
-  <!-- Favicon -->
+  <title>MyTournament.PB · Malaysia pickleball calendar</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style"
-        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
-        onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  </noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,600..800&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      document.documentElement.classList.add("motion");
+  </script>
 </head>
 <body>
 
-<!-- HEADER -->
-<header class="header">
-  <div class="header-row">
-    <div class="header-left">
-      <a class="logo" href="/">
-        <div class="logo-mark">
-          <img src="assets/logo.svg" alt="MyTournament.PB" width="32" height="32">
-        </div>
-        <div class="logo-text">
-          MyTournament<span style="color:var(--court-green)">.PB</span>
-          <small>Malaysia · Pickleball</small>
-        </div>
-      </a>
-      <nav class="header-nav" aria-label="View">
-        <a class="header-nav-link on" id="nav-home" href="#" role="button">Home</a>
-        <a class="header-nav-link" id="nav-calendar" href="#" role="button">Calendar</a>
-        <a class="header-nav-link" id="nav-about" href="#" role="button">About</a>
-      </nav>
-    </div>
-    <a class="header-cta"
-       href="https://instagram.com/mytournament.pb"
-       target="_blank" rel="noopener"
-       aria-label="Follow on Instagram for tournament updates">
-      🔔 Notify me
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="g-ball" cx="38%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#FFD978"/><stop offset=".45" stop-color="#F5B21A"/><stop offset="1" stop-color="#D98E00"/>
+    </radialGradient>
+    <linearGradient id="g-face" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2E8A62"/><stop offset="1" stop-color="#15533A"/>
+    </linearGradient>
+  </defs>
+  <!-- a pickleball: amber, with its holes -->
+  <symbol id="i-ball" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="19" fill="url(#g-ball)"/>
+    <g fill="#9A6300" opacity=".78">
+      <circle cx="20" cy="20" r="2.6"/>
+      <circle cx="20" cy="10.4" r="2.3"/><circle cx="28.3" cy="15.2" r="2.3"/><circle cx="28.3" cy="24.8" r="2.3"/>
+      <circle cx="20" cy="29.6" r="2.3"/><circle cx="11.7" cy="24.8" r="2.3"/><circle cx="11.7" cy="15.2" r="2.3"/>
+      <ellipse cx="20" cy="2.9" rx="1.9" ry="1.1"/><ellipse cx="34.6" cy="11.4" rx="1.2" ry="1.9" transform="rotate(-30 34.6 11.4)"/>
+      <ellipse cx="34.6" cy="28.6" rx="1.2" ry="1.9" transform="rotate(30 34.6 28.6)"/><ellipse cx="20" cy="37.1" rx="1.9" ry="1.1"/>
+      <ellipse cx="5.4" cy="28.6" rx="1.2" ry="1.9" transform="rotate(-30 5.4 28.6)"/><ellipse cx="5.4" cy="11.4" rx="1.2" ry="1.9" transform="rotate(30 5.4 11.4)"/>
+    </g>
+    <circle cx="20" cy="20" r="19" fill="none" stroke="#8A5A00" stroke-opacity=".35" stroke-width="1"/>
+  </symbol>
+  <!-- a paddle: face, edge guard, grip with wrap -->
+  <symbol id="i-paddle" viewBox="0 0 64 128">
+    <path d="M32 3C15 3 6 9 6 24v44c0 13 9 22 20 24h12c11-2 20-11 20-24V24C58 9 49 3 32 3z" fill="url(#g-face)"/>
+    <path d="M32 3C15 3 6 9 6 24v44c0 13 9 22 20 24h12c11-2 20-11 20-24V24C58 9 49 3 32 3z" fill="none" stroke="#0B2219" stroke-width="3.2"/>
+    <path d="M14 20h36M14 32h22M14 44h28" stroke="#F4F6F1" stroke-opacity=".9" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="47" cy="44" r="5" fill="#F0A500"/>
+    <rect x="26" y="90" width="12" height="35" rx="4" fill="#20262A"/>
+    <path d="M26 97l12-4M26 105l12-4M26 113l12-4M26 121l12-4" stroke="#3B4449" stroke-width="2.2"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m15.6 15.6 5.6 5.6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v11.5M7.5 7.2 12 2.8l4.5 4.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 10.5H6.2a1.7 1.7 0 0 0-1.7 1.7v7.6c0 .9.8 1.7 1.7 1.7h11.6c.9 0 1.7-.8 1.7-1.7v-7.6c0-.9-.8-1.7-1.7-1.7h-2.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h12.5M12.5 6.5 18 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6.5h14M4 12h9.5M4 17.5h11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="19.2" cy="17.5" r="2.4" fill="currentColor"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="7" y="13" width="4.5" height="4" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 500 500"><line x1="80" y1="175" x2="390" y2="175" stroke="currentColor" stroke-width="40" stroke-linecap="round"/><line x1="80" y1="268" x2="290" y2="268" stroke="currentColor" stroke-width="40" stroke-linecap="round" opacity=".72"/><line x1="80" y1="362" x2="330" y2="362" stroke="currentColor" stroke-width="40" stroke-linecap="round" opacity=".5"/><circle cx="400" cy="362" r="54" fill="#F0A500"/></symbol>
+</svg>
+
+<a class="skip" href="#board">Skip to tournaments</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./" aria-label="MyTournament.PB home">
+      <span class="brand-mark"><svg><use href="#i-mark"/></svg></span>
+      <span class="brand-name">MyTournament<b>.PB</b></span>
     </a>
+    <nav class="views" aria-label="Views">
+      <a class="view-tab" id="nav-home" href="#/" aria-current="page"><svg class="vt-i" aria-hidden="true"><use href="#i-list"/></svg>Tournaments</a>
+      <a class="view-tab" id="nav-calendar" href="#/calendar"><svg class="vt-i" aria-hidden="true"><use href="#i-cal"/></svg>Calendar</a>
+      <a class="view-tab" id="nav-about" href="#/about"><svg class="vt-i" aria-hidden="true"><use href="#i-info"/></svg>About</a>
+    </nav>
+    <button class="sound" id="sound" type="button" aria-pressed="true">
+      <svg class="i on" aria-hidden="true"><use href="#i-sound"/></svg><svg class="i off" aria-hidden="true"><use href="#i-mute"/></svg>
+      <span class="sound-l">Sound</span>
+    </button>
+    <a class="alerts" href="https://instagram.com/mytournament.pb" target="_blank" rel="noopener">Get alerts on Instagram <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
   </div>
 </header>
 
-<!-- PAGE WRAP: sidebar + content -->
-<div class="page-wrap">
+<main id="main">
 
-  <!-- FILTER PANEL — bottom drawer on mobile, sticky sidebar on desktop -->
-  <aside id="filter-panel" class="filter-panel" hidden aria-label="Filters">
+  <!-- HERO: the court -->
+  <section class="hero" id="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-in">
+      <h1 id="hero-h">Every Malaysian pickleball tournament. <span>One place.</span></h1>
 
-    <div class="fp-header">
-      <span class="fp-handle"></span>
-      <span class="fp-title">Filters</span>
-      <button id="filter-close" class="fp-close" aria-label="Close filters">✕</button>
-    </div>
-
-    <!-- Month -->
-    <div class="fp-section">
-      <div class="fp-label">Month</div>
-      <div id="month-row" class="fp-month-chips" role="group" aria-label="Filter by month">
-        <!-- populated by buildMonthChips() -->
-      </div>
-    </div>
-
-    <!-- Location (hidden when ≤1 state in data) -->
-    <div class="fp-section" id="location-section" hidden>
-      <div class="fp-label">Location</div>
-      <div id="state-row" class="fp-state-list" role="group" aria-label="Filter by state">
-        <!-- populated by buildStateChips() -->
-      </div>
-    </div>
-
-    <!-- Skill Level -->
-    <div class="fp-section">
-      <div class="fp-label">Skill Level</div>
-      <div class="fp-skill-list">
-        <button class="fp-skill-item chip-skill" data-skill="novice"
-                aria-pressed="false" aria-label="Novice — singles DUPR below 3.0">
-          <span class="skill-dot"></span>
-          <span class="fp-skill-name">Novice</span>
-          <span class="fp-skill-cap">&lt;3.0</span>
-        </button>
-        <button class="fp-skill-item chip-skill" data-skill="intermediate"
-                aria-pressed="false" aria-label="Inter — singles DUPR below 3.5">
-          <span class="skill-dot"></span>
-          <span class="fp-skill-name">Inter</span>
-          <span class="fp-skill-cap">&lt;3.5</span>
-        </button>
-        <button class="fp-skill-item chip-skill" data-skill="advanced"
-                aria-pressed="false" aria-label="Adv — singles DUPR below 4.0">
-          <span class="skill-dot"></span>
-          <span class="fp-skill-name">Adv</span>
-          <span class="fp-skill-cap">&lt;4.0</span>
-        </button>
-        <button class="fp-skill-item chip-skill" data-skill="open"
-                aria-pressed="false" aria-label="Open — no DUPR cap">
-          <span class="skill-dot"></span>
-          <span class="fp-skill-name">Open</span>
-          <span class="fp-skill-cap">no cap</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Sort -->
-    <div class="fp-section fp-sort-section">
-      <div class="fp-label">Sort by</div>
-      <div class="fp-sort-chip">
-        <span id="sort-label">Tournament date</span>
-        <span class="caret">▾</span>
-        <select id="sort-select" class="sort-select" aria-label="Sort tournaments by">
-          <option value="deadline">Reg deadline</option>
-          <option value="date" selected>Tournament date</option>
-          <option value="prize">Prize pool (high→low)</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Footer CTA (mobile drawer only) -->
-    <div class="fp-footer">
-      <button id="filter-apply-btn" class="fp-apply-btn">Show results</button>
-    </div>
-
-  </aside>
-
-  <!-- PAGE CONTENT -->
-  <div class="page-content">
-
-    <!-- URGENCY STRIP -->
-    <div class="urgency" id="urgency-strip" hidden>
-      <div class="urgency-inner">
-        <div class="urgency-count">
-          <span class="urgency-num" id="urgency-num">0</span>
-          <span id="urgency-text">tournaments closing this week</span>
-        </div>
-        <a class="urgency-link" href="#closing-soon">View →</a>
-      </div>
-    </div>
-
-    <!-- FILTER BAR (slim: search + mobile trigger) -->
-    <div class="filterbar" role="region" aria-label="Filter and sort tournaments">
-      <div class="search-row">
-        <div class="search-wrap">
-          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-               aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input type="search" id="search-input" class="search-input"
-                 placeholder="Search tournaments, venues, skill levels…"
-                 autocomplete="off" autocorrect="off" spellcheck="false"
-                 aria-label="Search tournaments">
-          <button id="search-clear" class="search-clear" hidden aria-label="Clear search">✕</button>
-        </div>
-      </div>
-      <div class="filter-trigger-row">
-        <button id="filter-btn" class="filter-btn"
-                aria-expanded="false" aria-controls="filter-panel">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-               aria-hidden="true">
-            <line x1="4" y1="6" x2="20" y2="6"/>
-            <line x1="4" y1="12" x2="14" y2="12"/>
-            <line x1="4" y1="18" x2="10" y2="18"/>
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="plane" id="plane">
+          <svg class="court-paint" viewBox="0 0 20 44" preserveAspectRatio="none">
+            <rect x="0" y="15" width="20" height="14" class="kz"/>
+            <g class="cl">
+              <rect x="0" y="0" width="20" height="44"/>
+              <path d="M0 15H20M0 29H20M10 0V15M10 29V44"/>
+            </g>
           </svg>
-          Filters
-          <span id="filter-badge" class="filter-badge" hidden>0</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- MAIN -->
-    <main>
-      <div id="section-closing" hidden></div>
-      <div id="section-coming">
-        <div class="skeleton-wrap">
-          <div class="skeleton-heading"></div>
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
+          <div class="net"></div>
+          <div class="shadow" id="b-shadow"></div>
+          <div class="pad far" id="pad-far"><svg><use href="#i-paddle"/></svg></div>
+          <div class="pad near" id="pad-near"><svg><use href="#i-paddle"/></svg></div>
+          <div class="ball3d" id="ball3d"><svg><use href="#i-ball"/></svg></div>
         </div>
       </div>
-      <div id="section-closed" hidden></div>
-      <div id="calendar-view" hidden></div>
 
-      <div id="section-about" class="about-view" hidden>
-
-        <!-- WHO WE ARE -->
-        <section class="about-section">
-          <div class="about-eyebrow">Who we are</div>
-          <h2 class="about-h">Every tournament.<br>One place.</h2>
-          <p class="about-p">MyTournament.PB is an independent pickleball tournament calendar for Malaysian players. We're not a platform, not an organizer, not affiliated with anyone — just a fellow player who got tired of checking several different apps every week.</p>
-          <p class="about-p">We go by Admin PB. The invisible group-chat admin who checks Sportssync and Baseline so you don't have to.</p>
-        </section>
-
-        <!-- HOW IT WORKS -->
-        <section class="about-section">
-          <div class="about-eyebrow">How it works</div>
-          <h2 class="about-h">We stalk tournaments<br>so you don't have to.</h2>
-          <div class="about-steps">
-            <div class="about-step">
-              <div class="about-step-num">01</div>
-              <div>
-                <div class="about-step-title">Weekly scan</div>
-                <div class="about-step-desc">Every week we check Sportssync and Baseline for new tournaments.</div>
-              </div>
-            </div>
-            <div class="about-step">
-              <div class="about-step-num">02</div>
-              <div>
-                <div class="about-step-title">Verify &amp; list</div>
-                <div class="about-step-desc">We check dates, prizes, entry fees, and registration links before anything goes live.</div>
-              </div>
-            </div>
-            <div class="about-step">
-              <div class="about-step-num">03</div>
-              <div>
-                <div class="about-step-title">Track deadlines</div>
-                <div class="about-step-desc">We update registration deadlines as they close so you always know what's still open.</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- AI + HUMAN REVIEW -->
-        <section class="about-section">
-          <div class="about-eyebrow">AI-assisted, human-reviewed</div>
-          <h2 class="about-h">Claude drafts.<br>A person checks.</h2>
-          <p class="about-p">When a new tournament listing comes in, Claude (by Anthropic) pulls out the key details and drafts a short note for players, using only the facts in the listing. Nothing goes on this site until a person has reviewed it against the source.</p>
-          <div id="ai-notes" class="ai-notes" aria-live="polite">
-            <p class="about-p">Loading notes…</p>
-          </div>
-        </section>
-
-        <!-- BUSINESS MODEL -->
-        <section class="about-section">
-          <div class="about-eyebrow">Who it's for · How it's funded</div>
-          <h2 class="about-h">Free for players.</h2>
-          <p class="about-p">MyTournament.PB is built for Malaysian pickleball players who are tired of checking several platforms for the same events. Listing is free for organisers and always will be.</p>
-          <p class="about-p">Planned, not live yet: optional featured listings that organisers can pay for, and affiliate links for gear later on. Accuracy is never for sale, and featured events will always be labelled.</p>
-        </section>
-
-        <!-- CONTACT / SOCIALS -->
-        <section class="about-section about-section--last">
-          <div class="about-eyebrow">Find us</div>
-          <h2 class="about-h">Say hi.</h2>
-          <div class="about-links">
-            <a href="https://instagram.com/mytournament.pb" class="about-link" target="_blank" rel="noopener">
-              <span class="about-link-platform">Instagram</span>
-              <span class="about-link-handle">@mytournament.pb</span>
-            </a>
-            <a href="https://facebook.com/mytournamentpb" class="about-link" target="_blank" rel="noopener">
-              <span class="about-link-platform">Facebook</span>
-              <span class="about-link-handle">@mytournamentpb</span>
-            </a>
-            <a href="https://threads.net/@mytournament.pb" class="about-link" target="_blank" rel="noopener">
-              <span class="about-link-platform">Threads</span>
-              <span class="about-link-handle">@mytournament.pb</span>
-            </a>
-            <a href="mailto:hello@mytournamentpb.com" class="about-link">
-              <span class="about-link-platform">Email</span>
-              <span class="about-link-handle">hello@mytournamentpb.com</span>
-            </a>
-          </div>
-        </section>
-
+      <div class="hero-side">
+        <div class="scoreboard" id="scoreboard">
+          <div class="sb-cell"><div class="flips sb-n" id="sb-closing"><span class="flip">–</span></div><span class="sb-l">Close this week</span></div>
+          <span class="sb-dash" aria-hidden="true"></span>
+          <div class="sb-cell"><div class="flips sb-n" id="sb-open"><span class="flip">–</span></div><span class="sb-l">Open now</span></div>
+          <span class="sb-dash" aria-hidden="true"></span>
+          <div class="sb-cell"><div class="flips sb-n" id="sb-states"><span class="flip">–</span></div><span class="sb-l">States</span></div>
+        </div>
+        <p class="next-up" id="next-up"></p>
       </div>
 
-      <div class="submit-cta">
-        <div class="submit-eyebrow">Organising a tournament?</div>
-        <div class="submit-h">Get listed.<br>It's free.</div>
-        <div class="submit-p">We'll verify the details and your event shows up here within 24 hours.</div>
-        <a class="submit-btn" href="mailto:hello@mytournamentpb.com">Submit tournament →</a>
-      </div>
-    </main>
-
-  </div><!-- /page-content -->
-
-</div><!-- /page-wrap -->
-
-<!-- FILTER OVERLAY (mobile backdrop) -->
-<div id="filter-overlay" class="filter-overlay"></div>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-mark">
-      <div class="logo-mark">
-        <img src="assets/logo.svg" alt="MyTournament.PB" width="24" height="24">
-      </div>
-      <div class="logo-text">
-        MyTournament<span style="color:var(--court-green)">.PB</span>
+      <div class="hero-note">
+        <p>Admin PB checks Sportssync and Baseline every week and reads each organiser's own page before an event goes up.</p>
+        <button class="replay" id="replay" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-ball"/></svg>Replay the rally</button>
       </div>
     </div>
-    <div class="footer-links">
-      <a class="footer-link" href="https://instagram.com/mytournament.pb" target="_blank" rel="noopener">Instagram</a>
-      <a class="footer-link" href="https://facebook.com/mytournamentpb" target="_blank" rel="noopener">Facebook</a>
-      <a class="footer-link" href="https://threads.net/@mytournament.pb" target="_blank" rel="noopener">Threads</a>
-      <a class="footer-link" href="mailto:hello@mytournamentpb.com">Email</a>
-      <a class="footer-link" href="mailto:hello@mytournamentpb.com">Submit tournament</a>
-    </div>
-    <div class="footer-meta">
-      <b>Last updated:</b> <span id="footer-stats">loading…</span><br>
-      Independent calendar · Not affiliated with any organizer · © 2026<br>
-      Made with 🏓 in Malaysia
+  </section>
+
+  <!-- THE NET: search and filters -->
+  <div class="netbar" id="netbar">
+    <div class="wrap netbar-in">
+      <label class="where">
+        <span class="sr-only">Search tournaments</span>
+        <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Find an event, venue or organiser" autocomplete="off" spellcheck="false">
+        <button class="where-clear" id="q-clear" type="button" hidden aria-label="Clear search"><svg class="i"><use href="#i-x"/></svg></button>
+      </label>
+      <div class="levels" role="group" aria-label="Your level, singles DUPR">
+        <button class="lvl-btn" type="button" data-skill="novice" aria-pressed="false">Novice<small>&lt;3.0</small></button>
+        <button class="lvl-btn" type="button" data-skill="intermediate" aria-pressed="false">Inter<small>&lt;3.5</small></button>
+        <button class="lvl-btn" type="button" data-skill="advanced" aria-pressed="false">Adv<small>&lt;4.0</small></button>
+        <button class="lvl-btn" type="button" data-skill="open" aria-pressed="false">Open</button>
+      </div>
+      <div class="selects">
+        <label class="sel"><span class="sr-only">State</span><select id="f-state"><option value="">All states</option></select><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></label>
+        <label class="sel"><span class="sr-only">Month</span><select id="f-month"><option value="">Any month</option></select><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></label>
+        <label class="sel"><span class="sr-only">Sort</span><select id="f-sort"><option value="date">By date</option><option value="deadline">By deadline</option><option value="prize">By prize</option></select><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></label>
+      </div>
+      <div class="tally-row">
+        <p class="tally" id="tally" aria-live="polite"></p>
+        <button class="clear-all" id="clear-all" type="button" hidden>Clear filters</button>
+      </div>
     </div>
   </div>
+
+  <!-- LIST: the court surface -->
+  <div class="board" id="board" tabindex="-1">
+    <div class="wrap court" id="court">
+      <section class="zone kitchen" id="sec-closing" hidden></section>
+      <section class="zone service" id="sec-coming">
+        <div class="loader" role="status">
+          <span class="dink" aria-hidden="true"><svg class="dink-ball"><use href="#i-ball"/></svg><svg class="dink-pad"><use href="#i-paddle"/></svg></span>
+          <span>Checking every platform…</span>
+        </div>
+      </section>
+    </div>
+    <div class="wrap out">
+      <section class="zone out-zone" id="sec-past" hidden></section>
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <section class="wrap season" id="calendar-view" hidden aria-label="Calendar"></section>
+
+  <!-- ABOUT -->
+  <section class="wrap about" id="about-view" hidden aria-labelledby="about-h">
+    <div class="about-court">
+      <h2 id="about-h" class="about-h">We stalk tournaments so you don't have to.</h2>
+      <div class="about-cols">
+        <p>MyTournament.PB is an independent pickleball tournament calendar for Malaysian players. We're not a platform, not an organizer, not affiliated with anyone — just a fellow player who got tired of checking several different apps every week.</p>
+        <p>We go by Admin PB. The invisible group-chat admin who checks Sportssync and Baseline so you don't have to.</p>
+      </div>
+    </div>
+
+    <div class="how" aria-labelledby="how-h">
+      <h2 class="how-h" id="how-h">How it works: serve, return, third shot.</h2>
+      <svg class="how-court" viewBox="-2 -2 48 24" aria-hidden="true">
+        <rect x="0" y="0" width="44" height="20" class="hc-court"/>
+        <rect x="15" y="0" width="14" height="20" class="hc-kitchen"/>
+        <path class="hc-lines" d="M0 0H44V20H0zM15 0V20M29 0V20M0 10H15M29 10H44"/>
+        <path class="hc-net" d="M22 -1.2V21.2"/>
+        <path class="hc-path" d="M-0.5 15 Q16 -6 36 6 Q22 26 4 12 Q16 -3 25 9"/>
+        <g class="hc-stop"><circle cx="-0.5" cy="15" r="1.4"/><text x="-0.5" y="15.55">1</text></g>
+        <g class="hc-stop"><circle cx="36" cy="6" r="1.4"/><text x="36" y="6.55">2</text></g>
+        <g class="hc-stop hc-end"><circle cx="25" cy="9" r="1.4"/><text x="25" y="9.55">3</text></g>
+      </svg>
+      <ol class="how-steps">
+        <li><b>Serve · weekly scan.</b> Every week we check Sportssync and Baseline for new tournaments.</li>
+        <li><b>Return · verify &amp; list.</b> We check dates, prizes, entry fees, and registration links before anything goes live.</li>
+        <li><b>Third shot · track deadlines.</b> We update registration deadlines as they close so you always know what's still open.</li>
+      </ol>
+    </div>
+
+    <div class="about-pair">
+      <div class="panel">
+        <h2 class="panel-h">Claude drafts. A person checks.</h2>
+        <p>When a new tournament listing comes in, Claude (by Anthropic) pulls out the key details and drafts a short note for players, using only the facts in the listing. Nothing goes on this site until a person has reviewed it against the source.</p>
+        <div id="ai-notes" class="ai-notes" aria-live="polite"><p>Loading notes…</p></div>
+      </div>
+      <div class="panel">
+        <h2 class="panel-h">Free for players.</h2>
+        <p>MyTournament.PB is built for Malaysian pickleball players who are tired of checking several platforms for the same events. Listing is free for organisers and always will be.</p>
+        <p>Planned, not live yet: optional featured listings that organisers can pay for, and affiliate links for gear later on. Accuracy is never for sale, and featured events will always be labelled.</p>
+      </div>
+    </div>
+
+    <div class="say-hi" aria-labelledby="hi-h">
+      <h2 class="hi-h" id="hi-h">Say hi.</h2>
+      <ul class="hi-links">
+        <li><a href="https://instagram.com/mytournament.pb" target="_blank" rel="noopener"><span>Instagram</span><em>@mytournament.pb</em><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        <li><a href="https://facebook.com/mytournamentpb" target="_blank" rel="noopener"><span>Facebook</span><em>@mytournamentpb</em><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        <li><a href="https://threads.net/@mytournament.pb" target="_blank" rel="noopener"><span>Threads</span><em>@mytournament.pb</em><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        <li><a href="mailto:hello@mytournamentpb.com"><span>Email</span><em>hello@mytournamentpb.com</em><svg class="i" aria-hidden="true"><use href="#i-go"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Organisers -->
+  <section class="wrap organiser" aria-labelledby="org-h">
+    <h2 id="org-h">Organising a tournament? <span>Get listed. It's free.</span></h2>
+    <p>We'll verify the details and your event shows up here within 24 hours.</p>
+    <a class="btn-ball" href="mailto:hello@mytournamentpb.com">Submit tournament <svg class="i" aria-hidden="true"><use href="#i-go"/></svg></a>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="wrap foot-in">
+    <div class="gg" aria-hidden="true">
+      <svg class="gg-pad l"><use href="#i-paddle"/></svg><svg class="gg-pad r"><use href="#i-paddle"/></svg>
+    </div>
+    <div class="foot-text">
+      <p class="gg-h">Good game.</p>
+      <p class="foot-stats"><b>Last updated</b> <span id="footer-stats">loading…</span></p>
+      <p>Independent calendar<span class="sep"></span>Not affiliated with any organiser<span class="sep"></span>© 2026<span class="sep"></span>Made in Malaysia</p>
+    </div>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://instagram.com/mytournament.pb" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://facebook.com/mytournamentpb" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://threads.net/@mytournament.pb" target="_blank" rel="noopener">Threads</a>
+      <a href="mailto:hello@mytournamentpb.com">Email</a>
+    </nav>
+  </div>
 </footer>
+
+<!-- the dribble ball: hops as court lines pass -->
+<div class="dribble" id="dribble" aria-hidden="true">
+  <div class="dr-shadow" id="dr-shadow"></div>
+  <div class="dr-ball" id="dr-ball"><svg><use href="#i-ball"/></svg></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="app.js"></script>
 </body>

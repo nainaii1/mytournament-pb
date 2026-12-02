@@ -9,9 +9,10 @@ Malaysia's independent pickleball tournament calendar. Every verified tournament
 ## What it does
 
 - Lists all upcoming Malaysian pickleball tournaments pulled live from a Google Sheet
-- Filters by month (May / Jun / Jul) and skill level (Novice / Intermediate / Advanced / Open)
+- Filters by month, state, skill level (Novice / Intermediate / Advanced / Open) and free-text search
 - Flags registration deadlines closing within 7 days
-- Links directly to registration on Sportssync, Baseline, and SportsWePlay
+- Links directly to registration on Sportssync and Baseline
+- Calendar view of the next 10 weeks with each registration deadline marked
 
 ## Stack
 
@@ -20,15 +21,15 @@ Vanilla HTML + CSS + JavaScript. No frameworks, no build tools, no dependencies.
 | File | Purpose |
 |------|---------|
 | `index.html` | Page structure and filter bar |
-| `style.css` | Design system and component styles |
-| `app.js` | Data fetch, filtering, rendering, state |
+| `style.css` | "Centre Court" design system and component styles (see `DESIGN.md`) |
+| `app.js` | Data fetch, filtering, rendering, the ball rally, scroll effects and sound |
 | `assets/logo.svg` | Court Mark logo |
 
 **Data source:** Google Sheets (published as CSV via gviz endpoint). The sheet is the single source of truth — update the sheet, the site updates on next page load.
 
 ## Running locally
 
-Open `index.html` directly in a browser — no server needed. The Google Sheet is publicly readable so the data fetch works from `file://`.
+Run `python3 -m http.server 8000` in this folder and open http://localhost:8000. (Opening `index.html` directly mostly works, but the About tab's notes need a server.)
 
 ## Deployment
 
