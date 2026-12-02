@@ -63,8 +63,10 @@ Google Sheet ("Tournaments" tab, public read)
                           ├─ splits events into Closing this week / Coming up /
                           │  Recently played (finished; newest 6, or all when a month
                           │  or search filter is on)
-                          └─ renders: list view, calendar (Gantt, upcoming only),
-                             About tab, filters (month, state, skill, search)
+                          └─ renders the "Centre Court" page: list view (kitchen /
+                             service courts / behind the baseline), calendar ("The
+                             season", upcoming only), About, filters (month, state,
+                             level, search, sort)
 ```
 
 - Feed URL:
@@ -73,8 +75,7 @@ Google Sheet ("Tournaments" tab, public read)
 - The sheet's first header cell is merged with the sheet title, so it only *ends in*
   "Status". `app.js` normalizes it (`HEADER_ALIASES`). Don't "fix" this in code by
   assuming a clean header.
-- "Today" is computed in UTC (`todayUTCString()`), not Malaysia time. Expect off-by-one
-  edges between 00:00 and 08:00 MYT.
+- "Today" is Malaysia time (`todayMYT()`, UTC+8).
 - `data/ai-notes.json` feeds the "AI notes" block in the About tab. It's empty, so the
   page shows a "we're building this" message.
 
@@ -84,8 +85,8 @@ Google Sheet ("Tournaments" tab, public read)
 |---|---|---|
 | `Entry Fee (RM) per team` | `withRM()` | Short token with a unit: `RM200/team`, `RM45/player`, `RM230–RM300/team`, `TBC` |
 | `Skill Level` | `parseSkillLevel()` | Level tokens only: `Novice <3`, `Intermediate <3.5`, `Advanced <4.0`, `Open`, `Unranked`, `Combined {N}`. A stray number > 4.5 renders as "combined N". |
-| `Event Type` | `renderEventPills()` | Splits on `,` **and** `/`. Comma-separated full names: `Men's Doubles, Women's Doubles, Mixed Doubles`. Never `Men's/Women's/Mixed Doubles`. |
-| `Age Group` | `renderAgePills()` | `35+`, `50+`, `U18`, `U8–U18` |
+| `Event Type` | `renderBox()` | Splits on `,` **and** `/`. Comma-separated full names: `Men's Doubles, Women's Doubles, Mixed Doubles`. Never `Men's/Women's/Mixed Doubles`. |
+| `Age Group` | `renderBox()` | `35+`, `50+`, `U18`, `U8–U18` |
 
 Long text belongs in `Format Note`, `Player Note`, `Prize Pool Note` or `Notes`.
 
@@ -171,11 +172,12 @@ Suggestions only. Check with Mike before starting any of these.
 
 ## 8. Brand and design
 
-- Colours (CSS variables already in `style.css`): Court Green `#1A6B4A` (primary),
-  Deep Court `#0D1F1A` (urgency), Rally Amber `#F0A500` (accent only: THE PICK tag,
-  urgency, the logo's ball; never body text), Mint Wash `#E8F5EF`, Off-white `#F5F5F0`,
-  Mid Green `#6BAF8C`.
-- Fonts: **Sora** for headings, **DM Sans** for body.
+- **The site's look is "Centre Court" (Dec 2026): the page is a pickleball court.**
+  Tokens, components, motion and sound rules are in `DESIGN.md`; read it before any
+  visual change. Brand Court Green `#1A6B4A` is the playing surface, Rally Amber
+  `#F0A500` is the ball, the kitchen line and the Register button.
+- Font: **Archivo** (expanded black for headlines and scoreboard digits). Sora and
+  DM Sans are still the social/carousel fonts in the brand kit, not the website's.
 - Logo: the "Court Mark", three stacked lines with an amber ball. Master file
   `brand/assets/court_mark_500.svg`; site copy `assets/logo.svg`.
 - Voice: "Admin PB", the group-chat admin who checks every platform so players don't
