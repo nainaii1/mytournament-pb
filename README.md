@@ -13,6 +13,7 @@ Malaysia's independent pickleball tournament calendar. Every verified tournament
 - Flags registration deadlines closing within 7 days
 - Links directly to registration on Sportssync and Baseline
 - Calendar view of the next 10 weeks with each registration deadline marked
+- Board or List layout, and every filter lives in the URL so a list can be shared (e.g. `/?state=penang`)
 
 ## Stack
 

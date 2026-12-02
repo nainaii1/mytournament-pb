@@ -47,20 +47,30 @@ Archivo (Google Fonts, variable width and weight).
 - **Flip scoreboard:** white cards, black digits, hinge line. Words (Today, Reg closed,
   On now, Played) use one wide card. Digits flip once when they enter the screen and
   never count through numbers that aren't real.
-- **The net bar:** white tape, mesh body; sticky from 960px.
+- **List row (layout=list):** the same facts in one compact row: date, name, state +
+  venue + levels, entry and prize, flip countdown, Register and Share. Rows are
+  separated by court lines. Board/List switch sits in the net bar; the choice is
+  remembered on the device and carried in the URL.
+- **The net bar:** white tape, mesh body; sticky from 960px. Holds search, levels,
+  state, month, sort, the Board/List switch, the count and "Share this list".
 - **Buttons:** amber pill = the one action that matters (Register, Submit tournament);
   outlined pill = secondary (View event, Share, Replay the rally).
 
 ## Motion and sound
-- **Rally** (`Rally` in `app.js`): plays once on load, about 7s; serve, deep return
-  (far player moves up), third-shot drop, dink into the near kitchen, rests. Real
+- **Rally** (`Rally` in `app.js`): plays once on load, about 13s, one full point:
+  serve, deep return, third-shot drop, both players up at the kitchen line, a
+  cross-court dink battle, speed-up, counter, put-away past the server. Real
   parabolas with shadows; tap the ball or "Replay the rally" to play again.
 - **Sidelines** draw down with scroll; the centre line follows its own section.
 - **Dribble ball** (`Dribble`): hops when a court line passes the impact point, sleeps
   when idle (no animation frames). Desktop gutter; on phones it sits on the tab bar.
 - **Sound** (`Sound`): synthesised with Web Audio, no files. On by default, unlocked by
-  the visitor's first tap or key; mute button in the header, remembered in
-  `localStorage` (`pb-sound`). Bounces capped at about 6 per second.
+  the visitor's first tap or key; "Sound on / off" button in the header, remembered
+  in `localStorage` (`pb-sound`). Bounces capped at about 6 per second.
+  iPhones mute web sound while the ring/silent switch is on. A casual first tap
+  respects that (so it never stops someone's music); a deliberate tap on the ball,
+  "Replay the rally" or the Sound button switches iOS to playback so it is heard
+  even on silent (`navigator.audioSession`, or a silent looping `<audio>` on older iOS).
 - `prefers-reduced-motion`: still court with the ball at rest, no dribble ball, no
   flips or line drawing. Sound never carries information.
 

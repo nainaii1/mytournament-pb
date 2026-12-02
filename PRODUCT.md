@@ -50,7 +50,9 @@ and not affiliated with anyone. The deadline countdown is the product's sharpest
   pool, skill brackets, event types, age groups, register link, share (native share or
   copy link), deep link `/?id=MTPB-XXXX`.
 - "THE PICK" flag from the sheet's Pick Priority column.
-- AI notes block in About reads `data/ai-notes.json` (currently empty).
+- Every view, filter and layout lives in the URL so a filtered list can be shared
+  (e.g. `/?state=penang`). Board (court boxes) or List (compact rows) layout.
+- Site copy never mentions AI tools (owner's rule, 2 Dec 2026).
 - Field values are free text from the sheet and can be long; the UI must survive that.
 - "Today" is Malaysia time.
 

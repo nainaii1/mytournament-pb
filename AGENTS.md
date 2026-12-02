@@ -52,7 +52,7 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000. (Opening `index.html` directly mostly works, but the
-`data/ai-notes.json` fetch fails on `file://`.)
+Google Fonts and the sheet feed need a network connection.)
 
 ## 4. How the page works
 
@@ -76,8 +76,12 @@ Google Sheet ("Tournaments" tab, public read)
   "Status". `app.js` normalizes it (`HEADER_ALIASES`). Don't "fix" this in code by
   assuming a clean header.
 - "Today" is Malaysia time (`todayMYT()`, UTC+8).
-- `data/ai-notes.json` feeds the "AI notes" block in the About tab. It's empty, so the
-  page shows a "we're building this" message.
+- Every view, filter and layout is in the URL, so links can be shared:
+  `/?state=penang`, `/?view=calendar&level=novice`, `/?month=2027-01&layout=list`,
+  `/?id=MTPB-0193` (one event). Params: `view` (calendar|about), `state` (slug),
+  `month` (YYYY-MM), `level` (novice,intermediate,advanced,open), `sort`
+  (deadline|prize), `q`, `layout` (list). Old `#/calendar` links still work.
+- `data/ai-notes.json` is no longer shown on the site (the About page doesn't mention AI).
 
 ### Fields that render as pills: keep them short
 
@@ -192,7 +196,7 @@ Suggestions only. Check with Mike before starting any of these.
 | Path | What it is |
 |---|---|
 | `index.html`, `style.css`, `app.js`, `assets/` | The live site |
-| `data/ai-notes.json` | Data for the About tab's AI-notes block (currently empty) |
+| `data/ai-notes.json` | Output of the dormant `pipeline/`; not shown on the site |
 | `docs/roadmap.md`, `decision-log.md` | Direction and history of decisions |
 | `docs/project-notes.md` | Data sources, sheet schema, website history |
 | `docs/specs/` | UI design spec; PRD v1 (frozen, historical) |
