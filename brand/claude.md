@@ -50,7 +50,10 @@ platform so players don't have to. Mike runs it ~2–5 hrs/week.
   (`posts/import-ready-2026-10-10.csv`); fixed dates on MTPB-0138
   (PickleSmash, postponed to 14–15 Nov) and MTPB-0140 (Regal Rally, 27–29
   Nov). Live site showed 33 upcoming events on 11 Oct.
-- Last website change: PR #10 (11 Oct), mobile header no longer overflows.
+- Last website change: 2 Dec 2026, "Centre Court" redesign (PRs #16, #17): the
+  page is a pickleball court; shareable filter URLs; Board/List layouts; ball
+  sound (confirmed working on iPhone). Design language: `DESIGN.md` and Brand
+  Spec v4.0 (`brand/brand-guidelines.md`). Site copy never mentions AI tools.
 - Claude for Startups: application submitted 11 Oct 2026 (details in
   `APPLICATION_READINESS.md`). Console account + hello@mytournamentpb.com
   (Cloudflare Email Routing -> Gmail) set up. No paid credits bought. The

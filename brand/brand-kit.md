@@ -28,33 +28,41 @@
 
 ## BRAND TOKENS — USE EXACTLY
 
-```python
-# Colors
-COURT_GREEN  = "#1A6B4A"  # primary — all backgrounds, buttons, covers
-DEEP_COURT   = "#0D1F1A"  # dark bg — urgency posts only
-RALLY_AMBER  = "#F0A500"  # accent ONLY — logo ball, THE PICK tag, urgency labels, slide numbers
-MINT_WASH    = "#E8F5EF"  # light card surfaces
-OFF_WHITE    = "#F5F5F0"  # page/slide backgrounds (cream)
-MID_GREEN    = "#6BAF8C"  # secondary text, admin notes, muted elements
+**Design language: "Centre Court" (since 2 Dec 2026).** Everything MyTournament.PB
+makes looks like a pickleball court seen from above: green surfaces, white two-inch
+court lines, an amber ball, courtside flip scoreboards. The website is the reference
+build; its full token and component spec is `DESIGN.md` at the repo root.
 
-# Amber rule: appears MAX once per slide except in logo ball. Never as body text.
-# Cover slides: Court Green bg. Urgency/Closing Soon: Deep Court bg.
+```python
+# Colors (same hexes as style.css :root)
+SURROUND     = "#0E2A20"  # out-of-bounds ground: page / slide background
+COURT        = "#1A6B4A"  # Court Green: the playing surface, covers, panels
+KITCHEN      = "#1F7350"  # kitchen zone: whatever closes this week
+LINE         = "#F4F6F1"  # court-line white: lines, primary text on green
+LINE_2       = "#DCECE2"  # secondary text on green
+INK_2        = "#A9C2B5"  # secondary text on surround
+BALL         = "#F0A500"  # Rally Amber: the ball, kitchen line, the one action (Register)
+CARD         = "#F7F7F2"  # flip scoreboard cards (black digits)
+
+# Amber = the ball. One amber thing per frame: the ball, the kitchen line or the
+# primary action. Never body text.
 ```
 
 ```css
-/* Web */
---court-green:  #1A6B4A;
---deep-court:   #0D1F1A;
---rally-amber:  #F0A500;
---mint-wash:    #E8F5EF;
---off-white:    #F5F5F0;
---mid-green:    #6BAF8C;
---font-heading: 'Sora', sans-serif;
---font-body:    'DM Sans', sans-serif;
+/* Web (see DESIGN.md for the full set) */
+--surround: #0e2a20;  --court: #1a6b4a;  --court-2: #1f7350;
+--line: #f4f6f1;      --line-2: #dcece2; --ink-2: #a9c2b5;
+--ball: #f0a500;      --card: #f7f7f2;
+--font: "Archivo", "Helvetica Neue", Arial, sans-serif;
 ```
 
-**Fonts:** Sora (all headings, English only) · DM Sans (body, captions, Malay text)
-**Google Fonts:** `family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700`
+**Font:** Archivo (one family). Expanded Black (`font-stretch` 112–125%, weight 900)
+for headlines, court-painted lettering and scoreboard numbers; normal width
+400–800 for body, captions and Malay text.
+**Google Fonts:** `family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,600..800`
+
+*Retired 2 Dec 2026:* Sora + DM Sans, Off-White `#F5F5F0`, Mint Wash `#E8F5EF`,
+Mid Green `#6BAF8C`, Deep Court `#0D1F1A`. Old carousels keep them; new work doesn't.
 
 ---
 
@@ -85,9 +93,10 @@ Three stacked rounded rectangles, left-aligned, with an amber circle at the end 
 - Amber ball: radius 52px, positioned at far-right end of Line 3, vertically centred, partially overlapping
 
 **Carousel slide chrome:**
-- Slide number: amber `01` top-left, Sora Bold 54px
-- Label: letter-spaced all-caps DM Sans 22px beside the number
-- Footer: `@mytournament.pb` centred at bottom, DM Sans 24px
+- Slide number: amber `01` top-left, Archivo Expanded Black 54px
+- Label: Archivo Bold 22px sentence case beside the number
+- Footer: `@mytournament.pb` centred at bottom, Archivo 24px
+- Ground: Surround `#0E2A20` with a Court Green panel bounded by white court lines
 
 ---
 
@@ -96,9 +105,9 @@ Three stacked rounded rectangles, left-aligned, with an amber circle at the end 
 **Format:** 1080×1350px PNG portrait
 **Builder:** Python + Pillow
 **Fonts at:** `/home/claude/work/fonts/`
-- `Sora-Variable.ttf` (variable font — use `set_variation_by_axes([weight])`)
-- `DMSans-Variable.ttf` (variable — `set_variation_by_axes([opsz, weight])`)
-- `DMSans-Italic-Variable.ttf`
+- `Archivo-Variable.ttf` (variable — `set_variation_by_axes([wdth, wght])`, e.g. `[125, 900]` for headlines)
+- `Archivo-Italic-Variable.ttf`
+- (Sora / DM Sans files only for re-exporting pre-Dec 2026 carousels)
 
 **Padding:** 80px outer margin
 **Upload rule:** Always upload from phone. Web upload crops the canvas.

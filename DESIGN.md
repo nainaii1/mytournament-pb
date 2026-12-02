@@ -2,6 +2,8 @@
 
 The page is one pickleball court seen from above. Scrolling walks its length.
 Built Dec 2026; replaces the earlier card-grid look. Product facts live in `PRODUCT.md`.
+This is the brand's design language everywhere (social, print, slides), not just the
+website: Brand Spec v4.0 in `brand/brand-guidelines.md` applies it beyond the web.
 
 ## Map of the court
 
@@ -71,6 +73,7 @@ Archivo (Google Fonts, variable width and weight).
   respects that (so it never stops someone's music); a deliberate tap on the ball,
   "Replay the rally" or the Sound button switches iOS to playback so it is heard
   even on silent (`navigator.audioSession`, or a silent looping `<audio>` on older iOS).
+  Confirmed working on an iPhone, 2 Dec 2026.
 - `prefers-reduced-motion`: still court with the ball at rest, no dribble ball, no
   flips or line drawing. Sound never carries information.
 
