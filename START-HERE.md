@@ -12,6 +12,7 @@ Your map to this project. Open this first in any new session.
 | [brand/claude.md](brand/claude.md) | **Master context.** Paste at the start of any new Claude/Cowork session to restore full context. Start here. |
 | [WORKFLOWS.md](WORKFLOWS.md) | **How-to playbook.** Step-by-step for every recurring job (scan, sheet, content, carousel, website, marketing, product) — new session vs continue + exactly what to type. |
 | [brand/brand-guidelines.md](brand/brand-guidelines.md) | **Brand spec v3** — voice, colours, content franchises, persona (Admin PB). The source of truth for how the brand looks and sounds. |
+| [docs/content-ops.md](docs/content-ops.md) | **Content ops (5 Dec 2026)** — which videos go on which platform, the 10-day posting run, the weekly Sunday batch, pipeline rules. Day-to-day work runs from the private Admin PB Studio (`nainaii1/admin-pb-studio`). |
 | [docs/roadmap.md](docs/roadmap.md) | **Roadmap** — current direction, what's next, resolved/open questions. Most up-to-date strategic doc. |
 | [decision-log.md](decision-log.md) | **Decision log** — running record of what was decided and shipped, newest on top. |
 | [docs/specs/2026-05-16-mytournament-pb-ui-design.md](docs/specs/2026-05-16-mytournament-pb-ui-design.md) | **UI design spec** — the website's design system and layout decisions. |

@@ -42,6 +42,8 @@ platform so players don't have to. Mike runs it ~2–5 hrs/week.
 - Link mytournamentpb.com in CTAs.
 
 ## Status (checked 11 Oct 2026)
+- 5 Dec 2026: social relaunch planned, see `docs/content-ops.md`. Daily posting runs
+  from the private Admin PB Studio (`nainaii1/admin-pb-studio`, localhost:8765).
 - Last content post: Post 10 on 30 May. Post 11 brief exists
   (`posts/2026-07_post-11_app-asia-penang/brief.md`) but was never built.
   Follower and reach figures in the notes are from 19 Jun and unverified.

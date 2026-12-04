@@ -5,6 +5,31 @@ Format: newest entry at the top.
 
 ---
 
+## Dec 5, 2026 (Sat) — content launch
+
+**What happened:**
+- 12 videos ready: launch film in 3 cuts + 9 explainer reels (01–09). Plan written up
+  in `docs/content-ops.md`.
+- Built the **Admin PB Studio**, a private ops page: Today (one job at a time with
+  upload steps), This week, Pipeline board, Videos, Sunday batch, Tournaments, Setup.
+  First as a claude.ai page, then moved to Mike's Mac (localhost:8765) because the
+  Claude subscription ends; private repo `nainaii1/admin-pb-studio`.
+
+**Decisions:**
+- Instagram is home; Facebook via Share to Facebook; every video also goes to YouTube
+  as a Short; TikTok gets the explainers (AI-content label on); XHS only as a later
+  test with Chinese captions.
+- 10-day run from 5 Dec: launch cut 1 on Day 1, then one explainer a day; cut 2 as a
+  Trial Reel + YouTube on Day 3; cut 3 on YouTube on Day 5.
+- Weekly rhythm: Sunday batch (~45 min) to review and schedule; Monday scan +
+  kitchen Story; Thursday deadline check. Numbers logged by hand, never estimated.
+
+**Still pending:**
+- [ ] Create the YouTube channel (steps in `docs/content-ops.md`).
+- [ ] Pick and script the next explainers before Day 10.
+
+---
+
 ## Jun 19, 2026 (Fri) — Day 50
 
 **What happened:**

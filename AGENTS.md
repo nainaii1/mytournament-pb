@@ -141,6 +141,16 @@ upcoming (MTPB-0180, ends 13 Dec 2026).
   scan for Dec 2026 – Mar 2027. Seven corrections to existing rows are in
   `posts/sheet-corrections-2026-11-05.md`.
 
+**Social content (5 Dec 2026)**
+
+- 12 videos are finished: 3 launch cuts of the website film and 9 explainer reels.
+  The plan (platforms, 10-day posting run starting 5 Dec, weekly Sunday batch) is in
+  `docs/content-ops.md`. Mike runs it from the Admin PB Studio, a private local page
+  in the private repo `nainaii1/admin-pb-studio` (open with its launcher; served at
+  http://localhost:8765). Don't copy the studio or its videos into this public repo.
+- Only 9 explainers exist, so the run ends on Day 10. The next scripts need picking
+  from the studio's Pipeline ideas.
+
 **Other open items**
 
 - **Weekly GitHub Action fails every Monday** (`.github/workflows/ingest.yml`, "Tournament
@@ -198,6 +208,7 @@ Suggestions only. Check with Mike before starting any of these.
 |---|---|
 | `index.html`, `style.css`, `app.js`, `assets/` | The live site |
 | `data/ai-notes.json` | Output of the dormant `pipeline/`; not shown on the site |
+| `docs/content-ops.md` | Social plan: platforms, posting run, weekly routine |
 | `docs/roadmap.md`, `decision-log.md` | Direction and history of decisions |
 | `docs/project-notes.md` | Data sources, sheet schema, website history |
 | `docs/specs/` | UI design spec; PRD v1 (frozen, historical) |
