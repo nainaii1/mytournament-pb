@@ -39,3 +39,8 @@ admin-pb-hq-workflow.html
 .env
 .env.*
 !.env.example
+
+# Reel production files: local only. Holds a .env voice key and GBs of renders.
+# Source is backed up in the private repo nainaii1/admin-pb-studio (reels-source/).
+reels/
+.env
