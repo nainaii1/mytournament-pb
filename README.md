@@ -30,7 +30,18 @@ Vanilla HTML + CSS + JavaScript. No frameworks, no build tools, no dependencies.
 
 ## Running locally
 
-Run `python3 -m http.server 8000` in this folder and open http://localhost:8000. (Opening `index.html` directly mostly works, but the About tab's notes need a server.)
+Run `python3 -m http.server 8000` in this folder and open http://localhost:8000.
+
+## What's where
+
+| Folder | Contents |
+|------|---------|
+| (root) | The live site (`index.html`, `style.css`, `app.js`), plus guides for AI coding agents (`AGENTS.md`) and the design language (`DESIGN.md`) |
+| `assets/` | Images the site loads |
+| `data/sheet-imports/` | CSVs from tournament scans, imported into the Google Sheet |
+| `brand/` | Brand guidelines and the master logo |
+| `docs/` | Roadmap, decision log, workflows, specs and notes |
+| `archive/` | Retired work, such as the old Instagram carousels |
 
 ## Deployment
 

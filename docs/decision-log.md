@@ -5,6 +5,22 @@ Format: newest entry at the top.
 
 ---
 
+## Dec 6, 2026 (Sun) — files organized
+
+**What happened:**
+- Tidied the repo. Root now holds only the live site, `README.md`, the agent guides
+  (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) and the design briefs (`DESIGN.md`,
+  `PRODUCT.md`).
+- `WORKFLOWS.md`, `decision-log.md` and `APPLICATION_READINESS.md` moved into `docs/`.
+- Tournament import CSVs and sheet-correction notes moved from `posts/` to
+  `data/sheet-imports/`. New scans save there too.
+- The retired Instagram carousels moved from `posts/` to `archive/social-posts/`.
+- Deleted (still in git history): `pipeline/`, its GitHub Action `ingest.yml`,
+  `data/ai-notes.json`, `docs/skills-archive-2026-08-24/` and `START-HERE.md`. The
+  file map now lives in `AGENTS.md` section 9 and the README.
+
+---
+
 ## Dec 5, 2026 (Sat) — content launch
 
 **What happened:**

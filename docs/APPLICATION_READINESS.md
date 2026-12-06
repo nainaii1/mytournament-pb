@@ -2,6 +2,9 @@
 
 Status as of 9 Oct 2026. Only things that are true today are claimed. Items still to do are marked.
 
+> **6 Dec 2026:** the `pipeline/` code described below was never run live and has been
+> removed from the repo. It is still in git history (last present in commit `75ba1fc`).
+
 ## 1. Company description (for the form, ~120 words)
 
 MyTournament.PB (mytournamentpb.com) is a free calendar of pickleball tournaments in Malaysia. Players currently check several platforms to find events, dates, entry fees and registration deadlines; we collect them in one place, verify each listing against its source, and flag deadlines that are closing. The site is live and runs on Cloudflare Pages, reading from a Google Sheet that we maintain. We also run an Instagram account, @mytournament.pb. [FILL IN: real follower or traffic numbers, with the date you checked them. Leave out if you have none.] We are building a Claude-powered ingestion pipeline that turns raw listing text into structured tournament data and drafts short player-facing notes from verified facts only. Revenue is not live yet. We plan optional paid featured listings for organisers. [FILL IN: team size and location.]
