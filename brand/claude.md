@@ -11,14 +11,14 @@ platform so players don't have to. Mike runs it ~2–5 hrs/week.
 | Scanning, sheet fields, verification rules | `.claude/skills/tournament-ops/` (SKILL.md + REFERENCE.md) |
 | Data sources, full sheet schema, website history, past status | `docs/project-notes.md` |
 | Direction and what's next | `docs/roadmap.md` · `docs/rebuild-plan.md` |
-| Step-by-step recurring jobs | `WORKFLOWS.md` |
+| Step-by-step recurring jobs | `docs/WORKFLOWS.md` |
 
 ## The Google Sheet is the source of truth
 - Read it before any content or data work:
   `https://docs.google.com/spreadsheets/d/1fBi6Mxz0pY8IFCP9hhLWB_R_i9J7obMEA5YoA6PkpDg/gviz/tq?tqx=out:csv&sheet=Tournaments`
 - Never write to the sheet (Claude's sheet writes are also blocked by the
   permission check). New or changed rows go into a CSV at
-  `posts/new-tournaments-{date}.csv`; Mike imports it (File → Import →
+  `data/sheet-imports/new-tournaments-{date}.csv`; Mike imports it (File → Import →
   Upload → Append to current sheet, with "Convert text to numbers, dates
   and formulas" left **ticked**). Unticking stores dates as text, and the
   gviz feed blanks text dates, so the site can't show those events.
@@ -45,11 +45,11 @@ platform so players don't have to. Mike runs it ~2–5 hrs/week.
 - 5 Dec 2026: social relaunch planned, see `docs/content-ops.md`. Daily posting runs
   from the private Admin PB Studio (`nainaii1/admin-pb-studio`, localhost:8765).
 - Last content post: Post 10 on 30 May. Post 11 brief exists
-  (`posts/2026-07_post-11_app-asia-penang/brief.md`) but was never built.
+  (`archive/social-posts/2026-07_post-11_app-asia-penang/brief.md`) but was never built.
   Follower and reach figures in the notes are from 19 Jun and unverified.
 - Last data work: 9–11 Oct. Scanned Sportssync (via Chrome, no block) and
   Baseline; imported 32 verified rows MTPB-0144..0180
-  (`posts/import-ready-2026-10-10.csv`); fixed dates on MTPB-0138
+  (`data/sheet-imports/import-ready-2026-10-10.csv`); fixed dates on MTPB-0138
   (PickleSmash, postponed to 14–15 Nov) and MTPB-0140 (Regal Rally, 27–29
   Nov). Live site showed 33 upcoming events on 11 Oct.
 - Last website change: 2 Dec 2026, "Centre Court" redesign (PRs #16, #17): the
@@ -57,13 +57,14 @@ platform so players don't have to. Mike runs it ~2–5 hrs/week.
   sound (confirmed working on iPhone). Design language: `DESIGN.md` and Brand
   Spec v4.0 (`brand/brand-guidelines.md`). Site copy never mentions AI tools.
 - Claude for Startups: application submitted 11 Oct 2026 (details in
-  `APPLICATION_READINESS.md`). Console account + hello@mytournamentpb.com
+  `docs/APPLICATION_READINESS.md`). Console account + hello@mytournamentpb.com
   (Cloudflare Email Routing -> Gmail) set up. No paid credits bought. The
-  Claude pipeline (`pipeline/`) is built and tested with mocks but has
-  never run against the live API. Waiting on Anthropic's reply.
+  Claude pipeline (`pipeline/`) was tested with mocks but never ran
+  live; it was deleted on 6 Dec 2026 (still in git history). Waiting on
+  Anthropic's reply.
 - Open items waiting on Mike:
-  - Anthropic reply to the startups application; then API key in `pipeline/.env` + first live run.
-  - Held-back rows in `posts/new-tournaments-2026-10-09.csv`: MTPB-0145
+  - Anthropic reply to the startups application.
+  - Held-back rows in `data/sheet-imports/new-tournaments-2026-10-09.csv`: MTPB-0145
     Sabah Open and 0146 Battle of the Sexes (Baseline says "Date to be
     announced"), 0154 Brunei and 0179 Singapore (overseas, non-RM prizes),
     0168 DDPSC (no state on page).

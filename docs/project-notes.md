@@ -36,7 +36,7 @@ Columns (in order, 27): Verified · ID · Tournament Name · Organizer · Title 
 **⚠️ Known sheet issue (24-Aug-2026):** the `Age Group` and `Reg Deadline` columns appear to have Data Validation that silently blanks any value that isn't a plain number / plain date — `"35+"`, `"U18"`, and `"Closed"` have all been wiped on import, repeatedly, across three separate attempts. Check **Data → Data validation** on those two columns in Sheets before relying on non-numeric/non-date values sticking. Not yet resolved as of this writing.
 **Date format:** `DD-Mon-YYYY` (e.g. `1-Jul-2026`) throughout — NOT ISO. Match the live sheet.
 **State convention:** `Klang Valley` = KL + Selangor; otherwise the state name.
-**Adding rows:** output a CSV to `posts/new-tournaments-{date}.csv` → founder imports via File → Import → Upload → Append to current sheet, with "Convert text to numbers, dates and formulas" left **ticked**. Do NOT hand back tab blocks to paste.
+**Adding rows:** output a CSV to `data/sheet-imports/new-tournaments-{date}.csv` → founder imports via File → Import → Upload → Append to current sheet, with "Convert text to numbers, dates and formulas" left **ticked**. Do NOT hand back tab blocks to paste.
 **Text-date trap (11-Oct-2026):** the date columns hold real dates. Importing with "convert" unticked stores dates as text (hidden leading `'`); the gviz feed blanks them and the site shows the event as TBD or not at all. Find & replace does not fix it. Fix: in empty cells below the data, `=ARRAYFORMULA(DATEVALUE(F<first>:H<last>))` → copy → paste values only over the text dates → paint format from a good date row → delete the helper cells. Always check the feed after an import.
 
 ---
@@ -70,12 +70,12 @@ Columns (in order, 27): Verified · ID · Tournament Name · Organizer · Title 
 |---|---|---|---|---|
 | Post 10 | Sat May 30 | Tournament Drop | Reel | ✅ Published — Alliance Bank Malaysia Open (latest live) |
 | ~~June pipeline~~ | Jun 13–27 | Tournament Drop | Carousel | ❌ NOT POSTED — Oriental Daily / AmBank / Picklefy June drops lapsed during the gap. Abandoned. |
-| **Post 11** | **next drop** | **Tournament Drop** | **Carousel** | **"July's Already Loading" · Leapmotor APP Asia Penang Open · RM137.9K · THE PICK. Brief built Jun 19 → `posts/2026-07_post-11_app-asia-penang/brief.md`. Ready for Claude Design. (Per rule #10, no fixed posting date in slide copy.)** |
+| **Post 11** | **next drop** | **Tournament Drop** | **Carousel** | **"July's Already Loading" · Leapmotor APP Asia Penang Open · RM137.9K · THE PICK. Brief built Jun 19 → `archive/social-posts/2026-07_post-11_app-asia-penang/brief.md`. Ready for Claude Design. (Per rule #10, no fixed posting date in slide copy.)** |
 | Companion | mid-week | Closing Soon | Single/3-slide | "Last Call This Week" — Picklefy/DinkFest (Jun 20) + Great Eastern Mall/Starz (Jun 24) + HCK (Jun 27). Same brief file. |
 
 **Pending tasks (Jun 19):**
 - [ ] **Tournament scan — OVERDUE.** Not run since ~May 30. Sportssync blocked the founder again (Jun 19) — use the `tournament-scraper` subagent (Exa-based), not manual browsing. See `project-sportssync-blocking` memory.
-- [ ] Send Post 11 brief (`posts/2026-07_post-11_app-asia-penang/brief.md`) to Claude Design → build 7-slide carousel + companion Closing Soon.
+- [ ] Send Post 11 brief (`archive/social-posts/2026-07_post-11_app-asia-penang/brief.md`) to Claude Design → build 7-slide carousel + companion Closing Soon.
 - [ ] Partner Board go-live — create Google Form → Partners tab in sheet → update `PARTNERS_FORM_URL` in `app.js` → merge PR #5.
 - [ ] **Direction (Jun 19):** founder wants to **build automation agents** for the recurring manual workflows (scan, sheet hygiene, editorial) rather than doing them by hand. See `docs/roadmap.md` → Automation.
 
@@ -91,7 +91,7 @@ Columns (in order, 27): Verified · ID · Tournament Name · Organizer · Title 
 
 Highest ID is now MTPB-0143 (was MTPB-0069 at Jun 19) — substantial sweeps ran in the gap (Jul-22 and Aug-24 scans both landed) even though no content session did. This session was a full data-infrastructure pass, not content work. The gviz-linked tab holds **43 rows at any given time** — it appears to be a rolling "current/upcoming" view rather than the full historical MTPB-0001+ archive; older/past events seem to get pruned out periodically. Don't assume row count == total tournaments ever tracked.
 
-**Skills rebuilt.** `scan-tournaments` / `check-deadlines` / `draft-editorial` deleted (backed up to `docs/skills-archive-2026-08-24/`) and replaced with one skill: **`tournament-ops`** (`.claude/skills/tournament-ops/SKILL.md` + `REFERENCE.md`). Four modes — Scan, Deadlines, Unknowns audit, Editorial — sharing one data contract. The old skills had drifted apart with no shared source of truth; the shipped `.plugin` bundle was still pointing at the dead `sportssync.net` domain months after the project copy was fixed. Rebuilt and re-zipped so the bundle now matches source.
+**Skills rebuilt.** `scan-tournaments` / `check-deadlines` / `draft-editorial` deleted (backed up to `docs/skills-archive-2026-08-24/`, removed 6 Dec 2026; still in git history) and replaced with one skill: **`tournament-ops`** (`.claude/skills/tournament-ops/SKILL.md` + `REFERENCE.md`). Four modes — Scan, Deadlines, Unknowns audit, Editorial — sharing one data contract. The old skills had drifted apart with no shared source of truth; the shipped `.plugin` bundle was still pointing at the dead `sportssync.net` domain months after the project copy was fixed. Rebuilt and re-zipped so the bundle now matches source.
 
 **Root cause found and fixed:** `app.js` splits `Event Type` on both `,` and `/`, so slash-separated categories (`Men's/Women's/Mixed Doubles`) were rendering as broken fragment pills. Same mechanism made `Skill Level` misread stray numbers as DUPR caps (`"35+ Men's Doubles"` was rendering **"Open (combined 35)"** on the live site). Fixed across 37 of 43 rows.
 
@@ -104,7 +104,7 @@ Highest ID is now MTPB-0143 (was MTPB-0069 at Jun 19) — substantial sweeps ran
 
 **⚠️ Open issue, not yet resolved:** Data Validation on `Age Group` and `Reg Deadline` is silently blanking non-numeric/non-date values on import (`"35+"`, `"Closed"`, `"U18"` all wiped, 3 attempts). Needs founder to check Data → Data validation on those two columns directly in Sheets.
 
-**Pending:** `posts/new-tournaments-2026-08-24.csv` (32 new finds from the initial scan) and the MTPB-0103 (91 Pickleball Team Event, event was 25-Aug) reg-closed flag — confirm both are imported.
+**Pending:** `data/sheet-imports/new-tournaments-2026-08-24.csv` (32 new finds from the initial scan) and the MTPB-0103 (91 Pickleball Team Event, event was 25-Aug) reg-closed flag — confirm both are imported.
 
 ---
 

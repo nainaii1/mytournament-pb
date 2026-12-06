@@ -36,7 +36,7 @@ session, exactly what to type, which agent runs, and what you get back.
 | **Session** | New session |
 | **Type this** | `/tournament-ops`  *(or: "scan for new tournaments")* |
 | **Runs** | `tournament-scraper` agent + `tournament-ops` skill (Scan mode) |
-| **You get** | A list of NEW tournaments not in your sheet + an importable CSV (`posts/exports/new-tournaments-<date>.csv`) + a manual-check list for anything it couldn't auto-verify |
+| **You get** | A list of NEW tournaments not in your sheet + an importable CSV (`data/sheet-imports/new-tournaments-<date>.csv`) + a manual-check list for anything it couldn't auto-verify |
 | **Next step** | Go to workflow 2 to clean + import them |
 
 **Bonus:** `/tournament-ops` -> "which tournaments are closing soon" (Deadlines mode) — a prioritised urgency list. Or "find unknowns" (Unknowns audit) to catch TBCs and data-contract violations.
@@ -94,18 +94,21 @@ first. Give me the angle, IG caption, 3 Stories, Threads, and Facebook copy.
 
 ## 4. Create the carousel (slide PNGs)
 
+> **Retired.** The last carousel was Post 10 (30 May 2026); past ones are in `archive/social-posts/`.
+> Social now runs as short videos: see `docs/content-ops.md`.
+
 **Goal:** produce the 6-7 slide PNGs (1080x1350) from a drafted brief.
 
 | | |
 |---|---|
 | **Session** | New session — **in Cowork / claude.ai (Claude Design)**, not Claude Code |
-| **Step 1 (here)** | In Claude Code: `admin-pb-social` writes the **carousel brief** (slide-by-slide spec). Save it under `posts/`. |
+| **Step 1 (here)** | In Claude Code: `admin-pb-social` writes the **carousel brief** (slide-by-slide spec). Save it in its own folder (past ones are in `archive/social-posts/`). |
 | **Step 2 (Claude Design)** | Open a Cowork/claude.ai session, **paste `brand/claude.md`**, then paste the brief and say: `"Build these slides as 1080x1350 PNGs per the brand spec."` |
 | **You get** | The slide PNGs (Python + Pillow, fonts at `/home/claude/work/fonts/`) |
 | **Next step** | **Upload from your phone** (web upload crops the canvas) + post the caption from 3 |
 
 **Why two tools:** Claude Code drafts the words/spec; Claude Design renders the images. Keep the
-brief in `posts/` so the design session has everything it needs.
+brief in its folder so the design session has everything it needs.
 
 ---
 
@@ -191,5 +194,5 @@ what's the simplest version? End with a clear recommendation.
 
 ---
 
-*Open `START-HERE.md` for the file map · `brand/claude.md` for full context.*
+*Open `AGENTS.md` (section 9) for the file map · `brand/claude.md` for full context.*
 *MyTournament.PB · Every tournament. One place.*

@@ -57,7 +57,7 @@ next batch around Day 7.
   5) Schedule the week: YouTube Studio (Schedule), tiktok.com/upload (up to 10 days
   ahead), Meta Business Suite for Instagram + Facebook (check the first upload isn't
   cropped). 6) Clear one to-do.
-- **Monday:** tournament scan (`WORKFLOWS.md`), import the CSV, check the site's dates;
+- **Monday:** tournament scan (`docs/WORKFLOWS.md`), import the CSV, check the site's dates;
   post the "in the kitchen this week" Story (registration closing in 7 days; the studio
   builds the text).
 - **Thursday:** deadline re-check of anything closing or full.

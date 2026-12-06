@@ -14,9 +14,10 @@ site lists them in one place, with dates, fees, prize pools and registration
 deadlines, and flags deadlines that are about to close.
 
 **Current purpose: a portfolio project for job interviews.** The owner, Mike, built it
-with AI coding tools starting in May 2026. Social content (Instagram carousels, posts,
-captions) is **retired**. Ignore `posts/*` briefs, carousel specs and content
-franchises. The work now is to:
+with AI coding tools starting in May 2026. The old Instagram carousels (May–Jul 2026)
+are retired and kept in `archive/social-posts/`; ignore their briefs and carousel
+specs. Social now runs as short videos (`docs/content-ops.md`, section 6). The work
+on this repo is to:
 
 1. **Keep the page working and looking credible** to someone who opens it during an
    interview.
@@ -81,7 +82,6 @@ Google Sheet ("Tournaments" tab, public read)
   `/?id=MTPB-0193` (one event). Params: `view` (calendar|about), `state` (slug),
   `month` (YYYY-MM), `level` (novice,intermediate,advanced,open), `sort`
   (deadline|prize), `q`, `layout` (list). Old `#/calendar` links still work.
-- `data/ai-notes.json` is no longer shown on the site (the About page doesn't mention AI).
 
 ### Fields that render as pills: keep them short
 
@@ -97,7 +97,7 @@ Long text belongs in `Format Note`, `Player Note`, `Prize Pool Note` or `Notes`.
 ## 5. Data rules (if you touch tournament data)
 
 - **Never write to the Google Sheet.** Put new or changed rows in a CSV at
-  `posts/new-tournaments-YYYY-MM-DD.csv` in the sheet's column order. Mike imports it:
+  `data/sheet-imports/new-tournaments-YYYY-MM-DD.csv` in the sheet's column order. Mike imports it:
   File → Import → Upload → *Append to current sheet*, with **"Convert text to numbers,
   dates and formulas" left ticked.** (If it's unticked, dates are stored as text, the
   feed returns them blank, and the site drops the events. Older notes in
@@ -134,12 +134,12 @@ upcoming (MTPB-0180, ends 13 Dec 2026).
   "Recently played" section, and an empty upcoming list shows a plain message instead
   of an empty section. The card grid was also fixed so the Share button and long fee
   text no longer spill out of cards.
-- **Still to do (data):** `posts/new-tournaments-2026-11-05.csv` (from a 5 Nov scan,
+- **Still to do (data):** `data/sheet-imports/new-tournaments-2026-11-05.csv` (from a 5 Nov scan,
   merged 2 Dec) has 18 rows, 8 of them still upcoming (5 Dec 2026 – 17 Jan 2027). They
   came from the ThePickleBase aggregator, so check each against its Sportssync page,
   set `Status` to `Verified`, and hand Mike a corrected CSV to import. Or run a fresh
   scan for Dec 2026 – Mar 2027. Seven corrections to existing rows are in
-  `posts/sheet-corrections-2026-11-05.md`.
+  `data/sheet-imports/sheet-corrections-2026-11-05.md`.
 
 **Social content (5 Dec 2026)**
 
@@ -153,10 +153,6 @@ upcoming (MTPB-0180, ends 13 Dec 2026).
 
 **Other open items**
 
-- **Weekly GitHub Action fails every Monday** (`.github/workflows/ingest.yml`, "Tournament
-  ingestion (Claude)"). It calls the Claude API with a key that was never added. Since
-  Claude is no longer used, disable or delete the workflow (and consider `pipeline/`,
-  see section 9).
 - PRs #11, #12 (contact email is now hello@mytournamentpb.com) and #13 were merged on
   2 Dec 2026. **#5** Partner Matching Board is still open: it conflicts with later
   changes to `app.js`, and its form link is a placeholder because the Google Form and
@@ -164,11 +160,10 @@ upcoming (MTPB-0180, ends 13 Dec 2026).
   or close it. Don't merge it as it stands.
 - `MTPB-0140` (Regal Rally) has a full sentence in `Entry Fee`. Shorten it in the
   sheet to `RM300–RM1,200/team` and move the detail to `Format Note`.
-- `README.md` is out of date (says the month filter covers May/Jun/Jul).
 - Sheet issue: Data Validation on `Age Group` and `Reg Deadline` wipes values like
   `35+` and `Closed` on import. Mike has to fix this in Google Sheets (Data → Data
   validation).
-- Rows left out on purpose (in `posts/new-tournaments-2026-10-09.csv`): MTPB-0145 and
+- Rows left out on purpose (in `data/sheet-imports/new-tournaments-2026-10-09.csv`): MTPB-0145 and
   0146 (no date announced), 0154 and 0179 (overseas, prizes not in RM), 0168 (no state).
 
 ## 7. Ideas for improving the page (portfolio value)
@@ -207,15 +202,20 @@ Suggestions only. Check with Mike before starting any of these.
 | Path | What it is |
 |---|---|
 | `index.html`, `style.css`, `app.js`, `assets/` | The live site |
-| `data/ai-notes.json` | Output of the dormant `pipeline/`; not shown on the site |
+| `data/sheet-imports/` | Import CSVs from tournament scans, and sheet-correction notes |
 | `docs/content-ops.md` | Social plan: platforms, posting run, weekly routine |
-| `docs/roadmap.md`, `decision-log.md` | Direction and history of decisions |
+| `docs/roadmap.md`, `docs/decision-log.md` | Direction and history of decisions |
+| `docs/WORKFLOWS.md` | Step-by-step recurring jobs (scan, import, content) |
 | `docs/project-notes.md` | Data sources, sheet schema, website history |
 | `docs/specs/` | UI design spec; PRD v1 (frozen, historical) |
-| `posts/` | Import CSVs from past scans, plus retired social content |
-| `pipeline/` | Node script that called the Claude API to draft notes. Never run live. Dormant. |
+| `archive/social-posts/` | Retired Instagram carousels (May–Jul 2026): slides and briefs |
+| `DESIGN.md`, `PRODUCT.md`, `.impeccable/` | Design language and product brief, read by design tools |
 | `CLAUDE.md`, `brand/claude.md`, `.claude/` | Claude Code instructions. Read for history; this file replaces them. |
-| `APPLICATION_READINESS.md` | Notes from an Oct 2026 startup-program application |
+| `docs/APPLICATION_READINESS.md` | Notes from an Oct 2026 startup-program application |
+
+Removed on 6 Dec 2026 (still in git history): `pipeline/` (a Claude API script that
+never ran live), its GitHub Action `ingest.yml`, `data/ai-notes.json` and
+`START-HERE.md` (this table replaces it).
 
 Gitignored on purpose (private): `docs/rebuild-plan.md`, `*.xlsx`, `.env`,
 `admin-pb-hq-workflow.html`. Keep them out of commits.
