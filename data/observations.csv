@@ -1,0 +1,21 @@
+ID,checked,listing,start,deadline,total,cash,noncash,rewards,basis,edition,fee,condition
+MTPB-0001,2026-12-10,174,2026-05-02,2026-05-01,80500,40500,40000,voucher+goods,conditional,,1000/team|1200/team,postponed division
+MTPB-0058,2026-12-10,236,2026-07-04,2026-07-02,12667,0,12667,goods,conditional,,88/team,
+MTPB-0113,2026-12-10,280,2026-08-29,2026-08-28,8900,8900,0,cash,advertised,MTPB-0113,268/pair|158/player,cancelled divisions
+MTPB-0114,2026-12-10,277,2026-08-29,2026-08-27,16960,16960,0,cash,advertised,MTPB-0113,100/player|200/pair,
+MTPB-0122,2026-12-10,374,2026-09-12,2026-09-08,unvalued,,unvalued,goods,unknown,,40/player,
+MTPB-0135,2026-12-10,389,2026-09-27,2026-09-20,4600,4600,0,cash,advertised,,600/team,
+MTPB-0158,2026-12-10,476,2026-11-22,2026-11-21,12888,5000,7888,travel+goods,advertised,,120/pair/early|150/pair/standard,
+MTPB-0176,2026-12-10,421,2026-11-22,2026-11-19,14400,8400,6000,goods,advertised,,200/pair,
+MTPB-0164,2026-12-10,419,2026-12-12,2026-12-06|2026-11-22,30292,12292,18000,goods+credits,advertised,,210/pair/club|240/pair/standard|400/team/invitational,
+MTPB-0196,2026-12-10,493,2026-12-19,2026-12-17,17050,17050,conflicting,voucher,advertised,,190/pair,voucher scope
+MTPB-0198,2026-12-10,497,2027-01-15,2027-01-09,31548|30640,25148|24240,6400,voucher,conditional,,,cancelled division
+MTPB-0200,2026-12-10,523,2026-12-05,2026-11-25,54400,8400,46000,goods,advertised,,0/pair|100/pair/deposit,
+MTPB-0201,2026-12-10,526,2026-12-05,2026-12-04,unvalued,,unvalued,goods,unknown,,40/player,
+MTPB-0203,2026-12-10,480,2026-12-05,2026-12-04,104538,42050,62488,voucher+goods+service,advertised,,,
+MTPB-0204,2026-12-10,505,2026-12-05,2026-12-02,14800,14800,unvalued,goods,advertised,,200/pair,
+MTPB-0206,2026-12-10,385,2026-12-12,2026-12-11,30000,30000,0,cash,maximum,,280/pair,
+MTPB-0208,2026-12-10,494,2026-12-12,2026-12-10,18600,18600,0,cash,advertised,,220/pair|230/pair,
+MTPB-0210,2026-12-10,581,2027-01-24|2026-12-19,2027-01-22|2026-12-17,2000,2000,0,cash,conditional,,160/pair,
+MTPB-0216,2026-12-10,507,2026-12-27,2026-12-25,9200,9200,0,cash,advertised,,150/player/early|170/player/standard,
+MTPB-0227,2026-12-10,534,2027-01-10,2027-01-02,2400,2400,0,cash,conditional,,200/pair,

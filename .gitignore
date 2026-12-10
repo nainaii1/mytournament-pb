@@ -44,3 +44,7 @@ admin-pb-hq-workflow.html
 # Source is backed up in the private repo nainaii1/admin-pb-studio (reels-source/).
 reels/
 .env
+
+# Local tournament audit outputs
+.operations/
+__pycache__/

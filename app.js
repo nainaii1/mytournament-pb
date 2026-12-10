@@ -1,30 +1,9 @@
-/* MyTournament.PB · mytournamentpb.com
-   Part 1: data layer, unchanged in behaviour from the previous site:
-   gviz CSV → Verified rows → Malaysia-time status → sections and filters.
-   Part 2: "Centre Court" front end (court, rally, scoreboards, sound). */
-
-const SHEET_ID = "1fBi6Mxz0pY8IFCP9hhLWB_R_i9J7obMEA5YoA6PkpDg";
-const SHEET_NAME = "Tournaments";
-const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
+/* MyTournament.PB · Centre Court. The snapshot contains public fields and ISO dates. */
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const MONTH_MAP = { jan:"01",feb:"02",mar:"03",apr:"04",may:"05",jun:"06",jul:"07",aug:"08",sep:"09",oct:"10",nov:"11",dec:"12" };
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const RECENT_LIMIT = 6;
-
-// ── Parsing (from app.js) ─────────────────────────────────────────────────
-function normalizeDate(s) {
-  if (!s) return s;
-  s = s.trim();
-  if (DATE_RE.test(s)) return s;
-  const m = s.match(/^(\d{1,2})-([A-Za-z]{3,})-(\d{4})$/);
-  if (m) {
-    const mon = MONTH_MAP[m[2].slice(0,3).toLowerCase()];
-    if (mon) return `${m[3]}-${mon}-${m[1].padStart(2,"0")}`;
-  }
-  return s;
-}
 
 const BUCKET_NOVICE = "Novice <3";
 const BUCKET_INTER  = "Intermediate <3.5";
@@ -73,39 +52,6 @@ function bucketToCls(bucket) {
 }
 const LANE_LABEL = { novice: ["Novice", "<3.0"], intermediate: ["Inter", "<3.5"], advanced: ["Adv", "<4.0"], open: ["Open", ""] };
 
-function parseCSV(text) {
-  const rows = []; let row = []; let field = ""; let inQuotes = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (inQuotes) {
-      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else inQuotes = false; }
-      else field += c;
-    } else if (c === '"') inQuotes = true;
-    else if (c === ",") { row.push(field); field = ""; }
-    else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
-    else if (c !== "\r") field += c;
-  }
-  if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
-  return rows;
-}
-
-const DATE_FIELDS = new Set(["Start Date", "End Date", "Reg Deadline"]);
-const HEADER_ALIASES = { "Entry Fee (RM) per team": "Entry Fee (RM)", "Merch Value (RM)": "Merch (RM)" };
-
-function rowsToObjects(rows) {
-  if (rows.length < 2) return [];
-  const headers = rows[0].map(h => HEADER_ALIASES[h.trim()] ?? h.trim());
-  if (headers[0] && headers[0] !== "Status" && headers[0].endsWith("Status")) headers[0] = "Status";
-  return rows.slice(1).map(r => {
-    const obj = {};
-    headers.forEach((key, i) => {
-      const val = (r[i] ?? "").trim();
-      obj[key] = DATE_FIELDS.has(key) ? normalizeDate(val) : val;
-    });
-    return obj;
-  });
-}
-
 // Malaysia time (UTC+8)
 function todayMYT() {
   return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
@@ -137,17 +83,29 @@ function annotate(t, today) {
 }
 
 async function fetchTournaments() {
-  const res = await fetch(CSV_URL);
+  const res = await fetch("data/tournaments.json", { cache: "no-cache" });
   if (!res.ok) throw new Error(`Fetch failed: ${res.status}`);
-  const rows = parseCSV(await res.text());
+  const { records, count } = await res.json();
+  if (!Array.isArray(records) || !records.length || records.length !== count) {
+    throw new Error("Incomplete tournament snapshot");
+  }
   const today = todayMYT();
-  return rowsToObjects(rows)
+  return records
     .filter(t => t.Status === "Verified" || t.Status === "Published")
     .sort((a, b) => (a["Start Date"] || "~").localeCompare(b["Start Date"] || "~"))
-    .map(t => annotate(t, today));
+    .map(t => {
+      // Retain source values for reconciliation. Only display supported headline amounts.
+      const pricing = t.economics;
+      const headline = pricing.total.amount === null ? "" : t["Prize Pool (RM)"];
+      const fee = pricing.fee.status === "conflicting" ? "Check source" : t["Entry Fee (RM)"];
+      return annotate({ ...t, "Entry Fee (RM)": fee, "Prize Pool (RM)": headline }, today);
+    });
 }
 
-function parseMoney(s) { return parseFloat(String(s).replace(/[^0-9.]/g, "")) || 0; }
+function prizeForSort(t) {
+  const economics = t.economics;
+  return economics.currency === "MYR" ? (economics.total.amount ?? -1) : -1;
+}
 
 function sortTournaments(list, mode) {
   const arr = [...list];
@@ -160,7 +118,7 @@ function sortTournaments(list, mode) {
     return ad.localeCompare(bd);
   };
   if (mode === "deadline") arr.sort(byField("Reg Deadline"));
-  else if (mode === "prize") arr.sort((a, b) => parseMoney(b["Prize Pool (RM)"]) - parseMoney(a["Prize Pool (RM)"]));
+  else if (mode === "prize") arr.sort((a, b) => prizeForSort(b) - prizeForSort(a));
   else arr.sort(byField("Start Date"));
   return arr;
 }
@@ -201,7 +159,7 @@ function dateTab(t, today) {
 function withRM(val) {
   const s = (val == null ? "" : String(val)).trim();
   if (!s || s === "—") return "—";
-  if (/rm/i.test(s)) return s;
+  if (/rm|usd|us\$|sgd|s\$/i.test(s)) return s;
   if (!/\d/.test(s)) return s;
   return "RM" + s;
 }
@@ -1155,8 +1113,8 @@ async function init() {
     if (location.hash.startsWith("#/") || (pendingState && !stateFilter)) writeURL(false);   // tidy old or unknown links
     else { updateTitle(); for (const [k, id] of Object.entries({ list: "nav-home", calendar: "nav-calendar", about: "nav-about" })) $(id).href = urlFor(k); }
     observeFlips();
-    const today = todayMYT();
-    $("footer-stats").innerHTML = `${shortDate(today)} ${today.slice(0, 4)}<span class="sep"></span>${plural(allTournaments.length, "verified event")}`;
+    const latest = allTournaments.map(t => t.source_verified).filter(Boolean).sort().pop();
+    $("footer-stats").innerHTML = `${latest ? shortDate(latest) + " " + latest.slice(0, 4) : "—"}<span class="sep"></span>${plural(allTournaments.length, "verified event")}`;
     if (document.fonts) document.fonts.ready.then(() => { Dribble.measure(); updateDraw(); });
     const deep = new URLSearchParams(location.search).get("id");
     if (deep) setTimeout(() => jumpTo(deep, { smooth: false }), 60);
