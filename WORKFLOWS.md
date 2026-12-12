@@ -6,29 +6,70 @@ session, exactly what to type, which agent runs, and what you get back.
 
 ---
 
-## 📏 Golden rules (read once)
+## Tournament data quality
 
-1. **Always work inside this project folder.** Open Claude Code here — your master context
-   (`brand/claude.md`) loads automatically. You do **not** need to paste it every time.
-   - Exception: in **Cowork / claude.ai** sessions (e.g. carousel rendering), paste
-     `brand/claude.md` at the start so it has full context.
-2. **New session vs continue:** start a **new session per distinct job** (a scan, a post, a
-   feature). Keeps context clean and fast. Only "continue" if it's the same job.
-3. **The data chain — do these in order:**
-   `1 Scan -> 2 Organize sheet -> 3 Draft content -> 4 Carousel`
-   Content is only as good as the sheet. Scan and tidy the sheet **before** drafting.
-4. **The sheet is the source of truth.** Agents hand you a CSV/XLSX to import; you paste it in.
-   Claude never writes to your Google Sheet directly.
-5. **Website work is always branch -> PR -> merge.** Never edit `main` directly. The partner-board
-   PR stays open until the Google Form exists (see workflow 5).
-6. **To run a skill, type its slash command** (e.g. `/tournament-ops`). To use an agent, just
-   describe the job in plain English — Claude picks the right agent. You can also name it.
+The founder imports approved new rows. Agents use read-only access to the Tournaments
+tab. Each scan starts from the complete CSV export, including hidden history.
+Keep the 27 existing columns. If added later, append Prize Currency, Reward Type
+and Edition ID. The posted price and prize pool are advertisements. Record
+the original currency, explicit units, confirmed zeros and any conditions.
 
----
+### Scan and review
+
+Run from the checkout root with Python 3.10+ and curl. Use a private folder outside
+all repositories. Replace the example candidate filename with the scan output.
+
+```sh
+python3 scripts/validate_tournaments.py --reports ../operations
+python3 scripts/validate_tournaments.py --candidates posts/new-tournaments-YYYY-MM-DD.csv --reports ../operations
+```
+
+The second command checks the combined history and candidates in memory. Candidate
+reports live under candidates/. Check the exit status and review exceptions.csv.
+S flags evidence or freshness, T dates, E duplicates, P prize scope and F fees.
+Review imminent deadlines first. Dates are MYT. With day-level verification dates
+the two-day trigger is conservative. The 14-day trigger covers all upcoming events.
+Review rows stay visible where possible. Unresolved amounts are withheld from the
+affected calculations. A failed structural check blocks replacement.
+
+For reviewed Sportssync pages, append public facts only to data/observations.csv
+in date order per ID. Use the numeric listing ID, ISO check date, start and
+deadline, and the advertised total, cash and non-cash in MYR. Use plain decimal
+amounts, a blank for unknown, 0 for explicit zero, unvalued for unpriced goods,
+and | between conflicting claims. Use fee amounts as amount/unit[/tier] separated
+by |, e.g. 150/player/early|170/player/standard. Keep deposits separate.
+The condition column records scope conflicts. Use a common edition ID for related
+registrations. The source page is https://sportssync.asia/tournament/{listing}.
+Newer Sheet checks supersede older observations. Other platforms use the original
+Sheet URL and Last Checked until their evidence formats are validated.
+
+### Corrections and publication
+
+Archive each distinct full export privately by content hash. Review corrections.csv
+against the source and preserve earlier observations. The report contains competing
+claims and is unsuitable for append. Send Mike existing-ID revisions separately.
+For new rows use File → Import → Append to current sheet with conversion ticked.
+After Mike confirms the import, refresh on a branch and review the diff.
+
+```sh
+python3 scripts/validate_tournaments.py --reports ../operations --write
+python3 scripts/validate_tournaments.py --check
+python3 -m unittest discover -s tests
+```
+
+Only --write replaces the snapshot, after reconciliation. Use --csv with an archived
+full export for offline validation. Each private run appends counts to run-history.jsonl.
+Matched corrections count prior date and prize proposals subsequently seen in the
+Sheet. Proposed changes, warnings and verified corrections are separate measures.
+Keep the reports and source archives private. Check the public projection for sensitive
+content before committing. Review the PR with Mike before merging. The read-only CI
+job checks for drift on PRs and daily at 09:17 MYT. After deployment it compares
+the production JSON to the committed snapshot with --deployed. A drift alert needs
+a reviewed refresh. It cannot publish changes itself.
 
 ## 1. Scan tournaments
 
-**Goal:** find tournaments on Sportssync / Baseline / SWP that aren't in your sheet yet.
+**Goal:** find tournaments on Sportssync / Baseline that aren't in your sheet yet.
 **Cadence:** Monday + Thursday (your sweep schedule).
 
 | | |
@@ -36,7 +77,7 @@ session, exactly what to type, which agent runs, and what you get back.
 | **Session** | New session |
 | **Type this** | `/tournament-ops`  *(or: "scan for new tournaments")* |
 | **Runs** | `tournament-scraper` agent + `tournament-ops` skill (Scan mode) |
-| **You get** | A list of NEW tournaments not in your sheet + an importable CSV (`posts/exports/new-tournaments-<date>.csv`) + a manual-check list for anything it couldn't auto-verify |
+| **You get** | A list of NEW tournaments not in your sheet + an importable CSV (`posts/new-tournaments-<date>.csv`) + a manual-check list for anything it couldn't auto-verify |
 | **Next step** | Go to workflow 2 to clean + import them |
 
 **Bonus:** `/tournament-ops` -> "which tournaments are closing soon" (Deadlines mode) — a prioritised urgency list. Or "find unknowns" (Unknowns audit) to catch TBCs and data-contract violations.
@@ -54,7 +95,7 @@ into rows you can import.
 | **Type this** | `"sweep my sheet"`  *(or: "audit my tracker", "clean my data")* |
 | **Runs** | `sheet-sweeper` agent |
 | **You get** | A corrected `.xlsx`/`.csv` + a **changelog** of every edit it made |
-| **Next step** | In Google Sheets (in Chrome, not Numbers): click the **Tournaments** tab, then **File -> Import -> Upload**, pick the file, choose **Append to current sheet**, and leave **"Convert text to numbers, dates and formulas" ticked** (unticked = text dates the website can't read). Then ask Claude to check the site. |
+| **Next step** | In Google Sheets (in Chrome, not Numbers): click the **Tournaments** tab, then **File -> Import -> Upload**, pick the file, choose **Append to current sheet**, and leave **"Convert text to numbers, dates and formulas" ticked** (unticked = text dates the website can't read). Then request a validated snapshot refresh. |
 
 > WARNING: The agent never touches your live sheet — you stay in control by importing manually.
 

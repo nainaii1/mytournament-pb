@@ -15,15 +15,14 @@ platform so players don't have to. Mike runs it ~2–5 hrs/week.
 
 ## The Google Sheet is the source of truth
 - Read it before any content or data work:
-  `https://docs.google.com/spreadsheets/d/1fBi6Mxz0pY8IFCP9hhLWB_R_i9J7obMEA5YoA6PkpDg/gviz/tq?tqx=out:csv&sheet=Tournaments`
+  `https://docs.google.com/spreadsheets/d/1fBi6Mxz0pY8IFCP9hhLWB_R_i9J7obMEA5YoA6PkpDg/export?format=csv&gid=407357464`
 - Never write to the sheet (Claude's sheet writes are also blocked by the
-  permission check). New or changed rows go into a CSV at
+  permission check). New rows go into a CSV at
   `posts/new-tournaments-{date}.csv`; Mike imports it (File → Import →
   Upload → Append to current sheet, with "Convert text to numbers, dates
   and formulas" left **ticked**). Unticking stores dates as text, and the
   gviz feed blanks text dates, so the site can't show those events.
-- After every import, check the gviz feed (not just the sheet) for blank
-  dates before saying done. Fix for text dates: `docs/project-notes.md`.
+- Use WORKFLOWS.md for correction reviews, import reconciliation and snapshot PRs.
 - Dates are `DD-Mon-YYYY` (e.g. `1-Jul-2026`), not ISO.
 - Sportssync is on `.asia` (the `.net` domain is dead). Sports We Play
   scanning was discontinued on 24 Aug 2026.
@@ -33,7 +32,7 @@ platform so players don't have to. Mike runs it ~2–5 hrs/week.
   `main` branch of `nainaii1/mytournament-pb`. Anything pushed to `main`
   goes live, and every file in this repo is publicly reachable.
 - `index.html`, `style.css`, `app.js` and `assets/` are the live site;
-  don't move them. Plain HTML/CSS/JS reading the sheet's gviz feed.
+  don't move them. Plain HTML/CSS/JS reading data/tournaments.json.
 - Website changes go branch → PR → merge.
 
 ## Public copy rules

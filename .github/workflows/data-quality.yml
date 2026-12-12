@@ -1,0 +1,39 @@
+name: Tournament data quality
+on:
+  pull_request:
+    paths:
+      - data/**
+      - scripts/validate_tournaments.py
+      - tests/test_tournaments.py
+      - app.js
+      - .github/workflows/data-quality.yml
+  push:
+    branches: [main]
+    paths: [data/tournaments.json, scripts/validate_tournaments.py, .github/workflows/data-quality.yml]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests
+      - run: node --check app.js
+      - name: Compare published projection with full Sheet
+        run: python3 scripts/validate_tournaments.py --check
+      - name: Verify production after Pages deployment
+        if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if python3 scripts/validate_tournaments.py --deployed; then exit 0; fi
+            sleep 25
+          done
+          exit 1

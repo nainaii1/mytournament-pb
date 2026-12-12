@@ -52,13 +52,13 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000. (Opening `index.html` directly mostly works, but the
-Google Fonts and the sheet feed need a network connection.)
+snapshot fetch needs HTTP and Google Fonts needs a network connection.)
 
 ## 4. How the page works
 
 ```
 Google Sheet ("Tournaments" tab, public read)
-   └─ gviz CSV feed ──► app.js fetches it on every page load
+   └─ Full CSV → scripts/validate_tournaments.py → data/tournaments.json → app.js
                           ├─ keeps rows where Status = "Verified" (or legacy "Published")
                           ├─ splits events into Closing this week / Coming up /
                           │  Recently played (finished; newest 6, or all when a month
@@ -70,11 +70,10 @@ Google Sheet ("Tournaments" tab, public read)
 ```
 
 - Feed URL:
-  `https://docs.google.com/spreadsheets/d/1fBi6Mxz0pY8IFCP9hhLWB_R_i9J7obMEA5YoA6PkpDg/gviz/tq?tqx=out:csv&sheet=Tournaments`
+  `https://docs.google.com/spreadsheets/d/1fBi6Mxz0pY8IFCP9hhLWB_R_i9J7obMEA5YoA6PkpDg/export?format=csv&gid=407357464`
 - **The Google Sheet is the source of truth and the only database.** There is no backend.
-- The sheet's first header cell is merged with the sheet title, so it only *ends in*
-  "Status". `app.js` normalizes it (`HEADER_ALIASES`). Don't "fix" this in code by
-  assuming a clean header.
+- The full export includes a title row before the 27 column labels. Use the validator
+  in WORKFLOWS.md to preflight scans, reconcile imports and prepare a snapshot PR.
 - "Today" is Malaysia time (`todayMYT()`, UTC+8).
 - Every view, filter and layout is in the URL, so links can be shared:
   `/?state=penang`, `/?view=calendar&level=novice`, `/?month=2027-01&layout=list`,
@@ -96,13 +95,13 @@ Long text belongs in `Format Note`, `Player Note`, `Prize Pool Note` or `Notes`.
 
 ## 5. Data rules (if you touch tournament data)
 
-- **Never write to the Google Sheet.** Put new or changed rows in a CSV at
+- **Never write to the Google Sheet.** Put new rows in a CSV at
   `posts/new-tournaments-YYYY-MM-DD.csv` in the sheet's column order. Mike imports it:
   File → Import → Upload → *Append to current sheet*, with **"Convert text to numbers,
-  dates and formulas" left ticked.** (If it's unticked, dates are stored as text, the
-  feed returns them blank, and the site drops the events. Older notes in
+  dates and formulas" left ticked.** (If it's unticked, dates are stored as text, which
+  can break date processing. Older notes in
   `.claude/skills/` say "untick". That is wrong.)
-- After any import, re-fetch the feed (not just the sheet) and check no dates are blank.
+- Keep corrections in the private review report. After import, run the full reconciliation in WORKFLOWS.md.
 - Dates in the sheet: `DD-Mon-YYYY` (`1-Jul-2026`), never ISO.
 - `ID` = `MTPB-XXXX`, one higher than the current highest. Never reuse an ID.
 - `State` = state name, never a city. `Klang Valley` = KL + Selangor.

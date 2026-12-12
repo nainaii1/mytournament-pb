@@ -26,7 +26,7 @@ Vanilla HTML + CSS + JavaScript. No frameworks, no build tools, no dependencies.
 | `app.js` | Data fetch, filtering, rendering, the ball rally, scroll effects and sound |
 | `assets/logo.svg` | Court Mark logo |
 
-**Data source:** Google Sheets (published as CSV via gviz endpoint). The sheet is the single source of truth — update the sheet, the site updates on next page load.
+**Data source:** Google Sheets. The calendar reads a validated JSON snapshot from the repository. See WORKFLOWS.md for refresh and reconciliation.
 
 ## Running locally
 
@@ -38,7 +38,7 @@ Hosted on Cloudflare Pages (free tier). Every push to `main` deploys automatical
 
 ## Data
 
-Tournaments are tracked in a private Google Sheet. Only rows with `Status = Verified` or `Published` appear on the site. The Excel source file is excluded from this repo (`.gitignore`) — the live sheet is the deployed data layer.
+The public Tournaments tab supplies Verified and legacy Published records. Private audit reports stay outside the checkout.
 
 ## Not affiliated
 
