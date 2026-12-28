@@ -28,13 +28,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain)" ]; then echo "Nothing new."; exit 0; fi
+          # Only the reviewed-for-publication notes file is eligible for the PR.
+          # Raw submissions, held items, draft imports and run state stay local.
+          if [ -f data/ai-notes.json ]; then git add -- data/ai-notes.json; fi
+          if git diff --cached --quiet; then echo "No public notes changed."; exit 0; fi
+          test "$(git diff --cached --name-only)" = "data/ai-notes.json"
           BRANCH="ingest/$(date -u +%Y-%m-%d-%H%M)"
           git config user.name "mytournament-pb-bot"
           git config user.email "actions@users.noreply.github.com"
           git checkout -b "$BRANCH"
-          git add -A data posts pipeline/state pipeline/hold pipeline/inbox
           git commit -m "chore: AI-drafted tournament notes (needs human review)"
           git push origin "$BRANCH"
           gh pr create --title "AI-drafted tournament notes - please review" \
-            --body "Drafted by Claude from the listing text in pipeline/inbox. Check each note against its source before merging. Held items (low confidence) are in pipeline/hold."
+            --body "Drafted by Claude from the listing text in pipeline/inbox. Check each note against its source before merging. Raw inbox, low-confidence holds and run state are deliberately excluded."

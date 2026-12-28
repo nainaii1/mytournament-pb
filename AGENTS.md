@@ -214,7 +214,7 @@ Suggestions only. Check with Mike before starting any of these.
 | `posts/` | Import CSVs from past scans, plus retired social content |
 | `pipeline/` | Node script that called the Claude API to draft notes. Never run live. Dormant. |
 | `CLAUDE.md`, `brand/claude.md`, `.claude/` | Claude Code instructions. Read for history; this file replaces them. |
-| `APPLICATION_READINESS.md` | Notes from an Oct 2026 startup-program application |
+| Historical application checklist | Retired from the public working tree; retained in Git history. |
 
 Gitignored on purpose (private): `docs/rebuild-plan.md`, `*.xlsx`, `.env`,
 `admin-pb-hq-workflow.html`. Keep them out of commits.

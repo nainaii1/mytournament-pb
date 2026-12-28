@@ -48,3 +48,11 @@ reels/
 # Local tournament audit outputs
 .operations/
 __pycache__/
+
+# Manual ingestion working material; never stage raw or held records.
+pipeline/inbox/*
+!pipeline/inbox/.gitkeep
+pipeline/hold/*
+!pipeline/hold/.gitkeep
+pipeline/state/*
+!pipeline/state/.gitkeep

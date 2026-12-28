@@ -1,49 +1,45 @@
 # MyTournament.PB
 
-Malaysia's independent pickleball tournament calendar. Every verified tournament, one place.
+[**Live calendar**](https://mytournamentpb.com) · [Instagram](https://instagram.com/mytournament.pb)
 
-**Live site:** [mytournamentpb.com](https://mytournamentpb.com) · **Instagram:** [@mytournament.pb](https://instagram.com/mytournament.pb)
+An independent Malaysian pickleball tournament calendar. Players need one reliable place to compare events, registration deadlines and skill categories across different platforms.
 
----
+## Product
 
-## What it does
+- Search and filter tournaments by month, state, skill and text; share a filtered URL.
+- See registration deadlines, a calendar view, entry fees and published event details.
+- Link back to the organiser or original registration platform.
 
-- Lists all upcoming Malaysian pickleball tournaments pulled live from a Google Sheet
-- Filters by month, state, skill level (Novice / Intermediate / Advanced / Open) and free-text search
-- Flags registration deadlines closing within 7 days
-- Links directly to registration on Sportssync and Baseline
-- Calendar view of the next 10 weeks with each registration deadline marked
-- Board or List layout, and every filter lives in the URL so a list can be shared (e.g. `/?state=penang`)
+## How the data is kept reliable
 
-## Stack
+Source listings → reviewed Google Sheet → Python validation and reconciliation → versioned public JSON snapshot → static browser UI on Cloudflare Pages.
 
-Vanilla HTML + CSS + JavaScript. No frameworks, no build tools, no dependencies.
+The validation pipeline checks dates, fees, duplicate editions, evidence and prize scope. Conflicting values are held for review or excluded from affected calculations, rather than silently guessed. The founder approves corrections before publishing. Private audit reports and raw source archives remain outside the public checkout.
 
-| File | Purpose |
-|------|---------|
-| `index.html` | Page structure and filter bar |
-| `style.css` | "Centre Court" design system and component styles (see `DESIGN.md`) |
-| `app.js` | Data fetch, filtering, rendering, the ball rally, scroll effects and sound |
-| `assets/logo.svg` | Court Mark logo |
+The site reads the committed snapshot, not an unreviewed live feed. [Tournament data quality](https://github.com/nainaii1/mytournament-pb/actions/workflows/data-quality.yml) checks reconciliation, Python tests, JavaScript syntax and production drift. The optional Claude-based ingestion experiment is manual-only; no raw inbox, holds or run state should be committed.
 
-**Data source:** Google Sheets. The calendar reads a validated JSON snapshot from the repository. See WORKFLOWS.md for refresh and reconciliation.
+## Stack and local development
 
-## Running locally
+Vanilla HTML, CSS and JavaScript; Python data validation; GitHub Actions; Cloudflare Pages. No frontend build step.
 
-Run `python3 -m http.server 8000` in this folder and open http://localhost:8000. (Opening `index.html` directly mostly works, but the About tab's notes need a server.)
+```sh
+python3 -m http.server 8000
+# Open http://localhost:8000
+python3 -m unittest discover -s tests
+node --check app.js
+# Requires access to the source export; does not write the public snapshot.
+python3 scripts/validate_tournaments.py --check
+```
 
-## Deployment
+| Path | Purpose |
+| --- | --- |
+| `index.html`, `style.css`, `app.js` | Browser UI |
+| `data/tournaments.json` | Reviewed public snapshot |
+| `scripts/validate_tournaments.py`, `tests/` | Reconciliation and tests |
+| `pipeline/` | Optional manual ingestion experiment |
+| [WORKFLOWS.md](WORKFLOWS.md) | Data operations and review procedure |
+| [PRODUCT.md](PRODUCT.md) · [DESIGN.md](DESIGN.md) | Product and design decisions |
 
-Hosted on Cloudflare Pages (free tier). Every push to `main` deploys automatically to the live site at [mytournamentpb.com](https://mytournamentpb.com).
+Deployments run from `main`. Use a feature branch, review changes and pass tests before merging. This is an independent project, not affiliated with any tournament organiser, platform or governing body.
 
-## Data
-
-The public Tournaments tab supplies Verified and legacy Published records. Private audit reports stay outside the checkout.
-
-## Not affiliated
-
-Independent calendar. Not affiliated with any tournament organiser, platform, or governing body. Tournament data is publicly available and verified before listing.
-
----
-
-*Made with 🏓 in Malaysia · © 2026 MyTournament.PB*
+Built with AI-assisted development; product decisions, verification and publishing remain human-owned.
