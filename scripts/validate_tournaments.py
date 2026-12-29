@@ -34,6 +34,7 @@ HOSTS = {"sportssync.asia": "Sportssync", "baseline.my": "Baseline", "my.baselin
 NUMBER = r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?"
 CURRENCY = r"(?:USD\$?|US\$|MYR|RM|SGD|S\$|THB)"
 CODES = {"US$": "USD", "USD$": "USD", "S$": "SGD", "RM": "MYR"}
+DEADLINE_LABELS = {"closed": "Closed", "once full": "Once full", "tbc": "TBC"}
 VALID_ID = re.compile(r"MTPB-\d{4,}")
 
 
@@ -283,7 +284,7 @@ def validate(rows, evidence, today):
             value = row[field]
             parsed = as_date(value)
             dates[field] = parsed
-            if not parsed and not (field == "Reg Deadline" and value.lower() in ("closed", "once full")):
+            if not parsed and not (field == "Reg Deadline" and value.lower() in DEADLINE_LABELS):
                 flag("T01", "Missing or invalid " + field, value)
         start, end, deadline = dates["Start Date"], dates["End Date"], dates["Reg Deadline"]
         if start and end:
@@ -315,8 +316,8 @@ def validate(rows, evidence, today):
             public["Registration URL"] = ""
         for field, parsed in dates.items():
             public[field] = parsed.isoformat() if parsed else ""
-        if not deadline and row["Reg Deadline"].lower() in ("closed", "once full"):
-            public["Reg Deadline"] = row["Reg Deadline"]
+        if not deadline:
+            public["Reg Deadline"] = DEADLINE_LABELS.get(row["Reg Deadline"].lower(), "")
         public["Entry Fee (RM)"] = row[FIELDS[10]]
         public["Prize Pool (RM)"] = row[FIELDS[11]]
         public["edition_id"] = row.get("Edition ID") or obs.get("edition") or key

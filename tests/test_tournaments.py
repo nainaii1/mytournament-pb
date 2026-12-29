@@ -80,6 +80,16 @@ class Quality(unittest.TestCase):
         _, errors = v.validate(rows, {}, TODAY)
         self.assertEqual({e["rule"] for e in errors}, {"E01", "E02"})
 
+    def test_deadline_labels_survive_export(self):
+        for raw, expected in [("TBC", "TBC"), ("closed", "Closed"), ("Once full", "Once full")]:
+            with self.subTest(raw=raw):
+                row, flags = check(example(**{"Reg Deadline": raw}))
+                self.assertEqual(row["Reg Deadline"], expected)
+                self.assertNotIn("T01", flags)
+        row, flags = check(example(**{"Reg Deadline": "32-Dec-2026"}))
+        self.assertEqual(row["Reg Deadline"], "")
+        self.assertIn("T01", flags)
+
     def test_invalid_and_stale(self):
         for field, value, code in [("Start Date", "31-Feb-2026", "T01"),
                                    ("Reg Deadline", "13-Dec-2026", "T02"),
