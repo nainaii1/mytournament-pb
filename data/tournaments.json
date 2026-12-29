@@ -1,5 +1,5 @@
 {
-  "count": 208,
+  "count": 230,
   "records": [
     {
       "ID": "MTPB-0001",
@@ -9903,19 +9903,19 @@
       "Event Type": "Women's Doubles, Mixed Doubles",
       "Source Platform": "Sportssync",
       "Registration URL": "https://www.sportssync.asia/tournament/581",
-      "Start Date": "2026-12-19",
-      "End Date": "2026-12-19",
-      "Reg Deadline": "2026-12-17",
+      "Start Date": "2027-01-24",
+      "End Date": "2027-01-24",
+      "Reg Deadline": "2027-01-22",
       "Date Added": "2026-12-02",
-      "Last Checked": "2026-12-02",
-      "Entry Fee (RM)": "RM160/team",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM120–RM160/team",
       "Prize Pool (RM)": "2,000",
       "edition_id": "MTPB-0210",
       "source_listing_id": "Sportssync/581",
       "economics": {
         "currency": "MYR",
-        "basis": "conditional",
-        "rewards": "cash",
+        "basis": "unknown",
+        "rewards": "",
         "total": {
           "amount": 2000.0,
           "status": "known"
@@ -9925,30 +9925,25 @@
           "status": "known"
         },
         "noncash": {
-          "amount": 0.0,
-          "status": "confirmed_zero"
+          "amount": null,
+          "status": "unknown"
         },
         "fee": {
           "currency": "MYR",
           "status": "known",
-          "unit": "pair",
-          "min": 160.0,
+          "unit": "team",
+          "min": 120.0,
           "max": 160.0,
-          "tiers": [
-            {
-              "amount": 160.0,
-              "unit": "pair",
-              "tier": "listed"
-            }
-          ],
+          "tiers": [],
           "deposit": null
         },
         "eligible_metrics": [
-          "fee_pair"
+          "advertised_myr",
+          "fee_team"
         ]
       },
-      "source_verified": "2026-12-10",
-      "date_conflict": true
+      "source_verified": "2026-12-30",
+      "date_conflict": false
     },
     {
       "ID": "MTPB-0211",
@@ -10070,13 +10065,13 @@
       "Event Type": "Men's Doubles, Women's Doubles, Mixed Doubles, Team Event",
       "Source Platform": "Sportssync",
       "Registration URL": "https://www.sportssync.asia/tournament/542",
-      "Start Date": "2026-12-19",
-      "End Date": "2026-12-20",
-      "Reg Deadline": "2026-12-17",
+      "Start Date": "2027-01-16",
+      "End Date": "2027-01-17",
+      "Reg Deadline": "2027-01-14",
       "Date Added": "2026-12-02",
-      "Last Checked": "2026-12-02",
+      "Last Checked": "2026-12-30",
       "Entry Fee (RM)": "RM120–RM500/team",
-      "Prize Pool (RM)": "7,400",
+      "Prize Pool (RM)": "8,950",
       "edition_id": "MTPB-0213",
       "source_listing_id": "Sportssync/542",
       "economics": {
@@ -10084,12 +10079,12 @@
         "basis": "unknown",
         "rewards": "",
         "total": {
-          "amount": 7400.0,
+          "amount": 8950.0,
           "status": "known"
         },
         "cash": {
-          "amount": 7400.0,
-          "status": "known"
+          "amount": null,
+          "status": "unknown"
         },
         "noncash": {
           "amount": null,
@@ -10109,7 +10104,7 @@
           "fee_team"
         ]
       },
-      "source_verified": "2026-12-02",
+      "source_verified": "2026-12-30",
       "date_conflict": false
     },
     {
@@ -11208,6 +11203,1183 @@
         ]
       },
       "source_verified": "2026-12-02",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0234",
+      "Status": "Verified",
+      "Tournament Name": "PICKLEBALL TOURNAMENT PCKT 1.0",
+      "Organizer": "Kelab Pickleball Community Kuala Terengganu",
+      "Venue": "MyPicklePro (Hazlan Futsal), Kuala Terengganu",
+      "State": "Terengganu",
+      "Skill Level": "Novice, Intermediate",
+      "Age Group": "",
+      "Event Type": "Women's Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/586",
+      "Start Date": "2027-01-02",
+      "End Date": "2027-01-02",
+      "Reg Deadline": "2026-12-30",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM110–RM140/team",
+      "Prize Pool (RM)": "4500",
+      "edition_id": "MTPB-0234",
+      "source_listing_id": "Sportssync/586",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 4500.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 110.0,
+          "max": 140.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0235",
+      "Status": "Verified",
+      "Tournament Name": "The Good Vibes Cup - Served by Miaow Miaow",
+      "Organizer": "PLAYA Racquet Club",
+      "Venue": "PLAYA Racquet Club @ PARC Subang",
+      "State": "Selangor",
+      "Skill Level": "Intermediate <3.5",
+      "Age Group": "40+, U12, U16",
+      "Event Type": "Men's Doubles, Women's Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/583",
+      "Start Date": "2027-01-08",
+      "End Date": "2027-01-08",
+      "Reg Deadline": "2027-01-04",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM220–RM260/team",
+      "Prize Pool (RM)": "16600",
+      "edition_id": "MTPB-0235",
+      "source_listing_id": "Sportssync/583",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 16600.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 220.0,
+          "max": 260.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0236",
+      "Status": "Verified",
+      "Tournament Name": "Ultimate Pickleball Tournament - powered by MILO®",
+      "Organizer": "Vertex Esports",
+      "Venue": "Tomaz Pickleball, USJ, Subang Jaya",
+      "State": "Selangor",
+      "Skill Level": "Combined 5.7",
+      "Age Group": "",
+      "Event Type": "Team Event, Men's Doubles, Mixed Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/535",
+      "Start Date": "2027-01-09",
+      "End Date": "2027-01-10",
+      "Reg Deadline": "2027-01-04",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM300–RM800/team",
+      "Prize Pool (RM)": "20000",
+      "edition_id": "MTPB-0236",
+      "source_listing_id": "Sportssync/535",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 20000.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 300.0,
+          "max": 800.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0237",
+      "Status": "Verified",
+      "Tournament Name": "WPC Grand Finals & Team Event",
+      "Organizer": "",
+      "Venue": "Subang Jaya",
+      "State": "Selangor",
+      "Skill Level": "TBC",
+      "Age Group": "",
+      "Event Type": "Team Event",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/615",
+      "Start Date": "2027-01-14",
+      "End Date": "2027-01-17",
+      "Reg Deadline": "Closed",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "TBC",
+      "Prize Pool (RM)": "",
+      "edition_id": "MTPB-0237",
+      "source_listing_id": "Sportssync/615",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "unknown",
+          "unit": "unknown",
+          "min": null,
+          "max": null,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": []
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0238",
+      "Status": "Verified",
+      "Tournament Name": "Cosmoderm Sun.Care Pickleball Cup 2027",
+      "Organizer": "Chee Chong Hup",
+      "Venue": "Starling Pickl3 Town",
+      "State": "Selangor",
+      "Skill Level": "Combined 6.0",
+      "Age Group": "",
+      "Event Type": "Mixed Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/512",
+      "Start Date": "2027-01-16",
+      "End Date": "2027-01-16",
+      "Reg Deadline": "2027-01-13",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM130–RM160/team",
+      "Prize Pool (RM)": "5900",
+      "edition_id": "MTPB-0238",
+      "source_listing_id": "Sportssync/512",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 5900.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 130.0,
+          "max": 160.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0239",
+      "Status": "Verified",
+      "Tournament Name": "THE LOFT SPORTS PICKLEBALL CHAMPIONSHIP 2027",
+      "Organizer": "Jacob Tan",
+      "Venue": "The Loft Sports, Summit USJ, Subang Jaya",
+      "State": "Selangor",
+      "Skill Level": "Novice, Combined 5.699",
+      "Age Group": "19+, 30+, 40+, 50+",
+      "Event Type": "Men's Doubles, Mixed Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/589",
+      "Start Date": "2027-01-16",
+      "End Date": "2027-01-17",
+      "Reg Deadline": "2027-01-15",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM200/team",
+      "Prize Pool (RM)": "16000",
+      "edition_id": "MTPB-0239",
+      "source_listing_id": "Sportssync/589",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 16000.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 200.0,
+          "max": 200.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0240",
+      "Status": "Verified",
+      "Tournament Name": "PCL Rising Stars Season 2 - Malaysia Sectional",
+      "Organizer": "PCL - Pickleball Champions League",
+      "Venue": "Grand Pickleball Arena",
+      "State": "Selangor",
+      "Skill Level": "TBC",
+      "Age Group": "U19",
+      "Event Type": "Team Event",
+      "Source Platform": "Baseline",
+      "Registration URL": "https://my.baseline.live/tournaments/59a056ab-1e82-43cf-b7dd-f0e5bd969939",
+      "Start Date": "2027-01-22",
+      "End Date": "2027-01-22",
+      "Reg Deadline": "TBC",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "TBC",
+      "Prize Pool (RM)": "",
+      "edition_id": "MTPB-0240",
+      "source_listing_id": "Baseline/59a056ab-1e82-43cf-b7dd-f0e5bd969939",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "unknown",
+          "unit": "unknown",
+          "min": null,
+          "max": null,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": []
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0241",
+      "Status": "Verified",
+      "Tournament Name": "Pickle Collective Championship 2027",
+      "Organizer": "Pickle Collective & Baseline",
+      "Venue": "Pickle Collective, Kota Kinabalu",
+      "State": "Sabah",
+      "Skill Level": "Novice, Intermediate, Open",
+      "Age Group": "",
+      "Event Type": "Men's Doubles, Women's Doubles, Mixed Doubles",
+      "Source Platform": "Baseline",
+      "Registration URL": "https://my.baseline.live/tournaments/bf0b63fa-b354-4144-8511-1afaabead8a0",
+      "Start Date": "2027-01-22",
+      "End Date": "2027-01-24",
+      "Reg Deadline": "2027-01-15",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM240–RM300/team",
+      "Prize Pool (RM)": "",
+      "edition_id": "MTPB-0241",
+      "source_listing_id": "Baseline/bf0b63fa-b354-4144-8511-1afaabead8a0",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 240.0,
+          "max": 300.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0242",
+      "Status": "Verified",
+      "Tournament Name": "Road To 16 Pickleball Championship Series 1",
+      "Organizer": "Euisen Yong Chyan Syiang",
+      "Venue": "CAVE by PP Club, Ampang",
+      "State": "Selangor",
+      "Skill Level": "Combined 6.0, Combined 6.5, Combined 7",
+      "Age Group": "",
+      "Event Type": "Women's Doubles, Men's Doubles, Mixed Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/590",
+      "Start Date": "2027-01-23",
+      "End Date": "2027-01-24",
+      "Reg Deadline": "2027-01-12",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM180/team",
+      "Prize Pool (RM)": "6000",
+      "edition_id": "MTPB-0242",
+      "source_listing_id": "Sportssync/590",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 6000.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 180.0,
+          "max": 180.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0243",
+      "Status": "Verified",
+      "Tournament Name": "KING KONG CUP",
+      "Organizer": "PickleMedia",
+      "Venue": "Tomaz Pickleball Club",
+      "State": "Selangor",
+      "Skill Level": "2.599, 3.099, 3.599",
+      "Age Group": "50+",
+      "Event Type": "Men's Doubles, Women's Doubles, Mixed Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/602",
+      "Start Date": "2027-01-23",
+      "End Date": "2027-01-24",
+      "Reg Deadline": "2027-01-17",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM100–RM120/team",
+      "Prize Pool (RM)": "42800",
+      "edition_id": "MTPB-0243",
+      "source_listing_id": "Sportssync/602",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 42800.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 100.0,
+          "max": 120.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0244",
+      "Status": "Verified",
+      "Tournament Name": "The Fortune Cup 2027",
+      "Organizer": "Koay Yuen Chang & TFS",
+      "Venue": "91 Hextar Empire City",
+      "State": "Selangor",
+      "Skill Level": "Novice, Intermediate, Open",
+      "Age Group": "",
+      "Event Type": "Men's Doubles, Women's Doubles, Mixed Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/606",
+      "Start Date": "2027-01-24",
+      "End Date": "2027-01-24",
+      "Reg Deadline": "2027-01-20",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM200/team",
+      "Prize Pool (RM)": "26500",
+      "edition_id": "MTPB-0244",
+      "source_listing_id": "Sportssync/606",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 26500.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 200.0,
+          "max": 200.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0245",
+      "Status": "Verified",
+      "Tournament Name": "Nextgen Pickleball League - LEG 1",
+      "Organizer": "Vincent Tee",
+      "Venue": "Empire Pickle Club, Shah Alam",
+      "State": "Selangor",
+      "Skill Level": "TBC",
+      "Age Group": "U8–U18",
+      "Event Type": "Junior Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/573",
+      "Start Date": "2027-01-29",
+      "End Date": "2027-01-31",
+      "Reg Deadline": "2027-01-25",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM100/singles, RM200/team",
+      "Prize Pool (RM)": "15900",
+      "edition_id": "MTPB-0245",
+      "source_listing_id": "Sportssync/573",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 15900.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "unknown",
+          "unit": "unknown",
+          "min": null,
+          "max": null,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0246",
+      "Status": "Verified",
+      "Tournament Name": "Amverton Pickleball Championship - 40+ / Combine 80",
+      "Organizer": "Vincent Tee",
+      "Venue": "Play@BKGCR, Shah Alam",
+      "State": "Selangor",
+      "Skill Level": "Combined 5.5, Combined 6.0, Combined 6.5",
+      "Age Group": "40+",
+      "Event Type": "Women's Doubles, Men's Doubles, Mixed Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/626",
+      "Start Date": "2027-01-29",
+      "End Date": "2027-01-29",
+      "Reg Deadline": "2027-01-24",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM250/team",
+      "Prize Pool (RM)": "10750",
+      "edition_id": "MTPB-0246",
+      "source_listing_id": "Sportssync/626",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 10750.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 250.0,
+          "max": 250.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0247",
+      "Status": "Verified",
+      "Tournament Name": "LET'S GOAT CHAMPIONSHIP 2027",
+      "Organizer": "Jacob Tan",
+      "Venue": "Double Bounce Balakong",
+      "State": "Selangor",
+      "Skill Level": "Combined 5.6, Combined 6.3",
+      "Age Group": "",
+      "Event Type": "Men's Doubles, Mixed Doubles, Women's Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/613",
+      "Start Date": "2027-01-30",
+      "End Date": "2027-01-31",
+      "Reg Deadline": "2027-01-29",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM190/team",
+      "Prize Pool (RM)": "25200",
+      "edition_id": "MTPB-0247",
+      "source_listing_id": "Sportssync/613",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 25200.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 190.0,
+          "max": 190.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0248",
+      "Status": "Verified",
+      "Tournament Name": "BREAKTHROUGH CUP DUPR COMBINE 5.099 & 5.299",
+      "Organizer": "PicklePD",
+      "Venue": "The Pickle Vibe Kepong",
+      "State": "Kuala Lumpur",
+      "Skill Level": "Combined 5.099, Combined 5.299",
+      "Age Group": "",
+      "Event Type": "Men's Doubles, Mixed Doubles, Women's Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/604",
+      "Start Date": "2027-01-30",
+      "End Date": "2027-01-31",
+      "Reg Deadline": "2027-01-29",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM220/team",
+      "Prize Pool (RM)": "16800",
+      "edition_id": "MTPB-0248",
+      "source_listing_id": "Sportssync/604",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 16800.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 220.0,
+          "max": 220.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0249",
+      "Status": "Verified",
+      "Tournament Name": "AWANG & CO. PICKLEBALL CHAMPIONSHIP 2027",
+      "Organizer": "",
+      "Venue": "MyPicklePro (Hazlan Futsal), Kuala Terengganu",
+      "State": "Terengganu",
+      "Skill Level": "Novice",
+      "Age Group": "",
+      "Event Type": "Men's Doubles, Women's Doubles, Mixed Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/619",
+      "Start Date": "2027-02-06",
+      "End Date": "2027-02-06",
+      "Reg Deadline": "2027-01-21",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM145/team",
+      "Prize Pool (RM)": "6300",
+      "edition_id": "MTPB-0249",
+      "source_listing_id": "Sportssync/619",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 6300.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 145.0,
+          "max": 145.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0250",
+      "Status": "Verified",
+      "Tournament Name": "CNY Horseh Cup 2.0 – 2027 Batu Pahat (Johor)",
+      "Organizer": "Jovin Liew",
+      "Venue": "Pickle Fun Batu Pahat",
+      "State": "Johor",
+      "Skill Level": "Combined 5.888, Combined 6.888, Open",
+      "Age Group": "",
+      "Event Type": "Men's Doubles, Mixed Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/614",
+      "Start Date": "2027-02-20",
+      "End Date": "2027-02-21",
+      "Reg Deadline": "2027-02-18",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM214.20–RM304.20/team",
+      "Prize Pool (RM)": "38888",
+      "edition_id": "MTPB-0250",
+      "source_listing_id": "Sportssync/614",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 38888.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 214.2,
+          "max": 304.2,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0251",
+      "Status": "Verified",
+      "Tournament Name": "Paddle Up x KCC Quarries Cup",
+      "Organizer": "Tang Kim Yong",
+      "Venue": "NBC Sports Centre Muar",
+      "State": "Johor",
+      "Skill Level": "Combined 6.0",
+      "Age Group": "",
+      "Event Type": "Women's Doubles, Men's Doubles, Mixed Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/618",
+      "Start Date": "2027-02-21",
+      "End Date": "2027-02-21",
+      "Reg Deadline": "2027-02-14",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM300/team",
+      "Prize Pool (RM)": "32400",
+      "edition_id": "MTPB-0251",
+      "source_listing_id": "Sportssync/618",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 32400.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 300.0,
+          "max": 300.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0252",
+      "Status": "Verified",
+      "Tournament Name": "Road To 16 Pickleball Championship Series 2",
+      "Organizer": "Euisen Yong Chyan Syiang",
+      "Venue": "CAVE by PP Club, Ampang",
+      "State": "Selangor",
+      "Skill Level": "Combined 6.0, Combined 6.5, Combined 7",
+      "Age Group": "",
+      "Event Type": "Women's Doubles, Men's Doubles, Mixed Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/593",
+      "Start Date": "2027-03-27",
+      "End Date": "2027-03-28",
+      "Reg Deadline": "2027-03-14",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM180/team",
+      "Prize Pool (RM)": "6000",
+      "edition_id": "MTPB-0252",
+      "source_listing_id": "Sportssync/593",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 6000.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 180.0,
+          "max": 180.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0253",
+      "Status": "Verified",
+      "Tournament Name": "HNC CUP PICKLEBALL TOURNAMENT 2027",
+      "Organizer": "Frame9Event",
+      "Venue": "ATP Club, Johor Bahru",
+      "State": "Johor",
+      "Skill Level": "Novice, Intermediate, Open",
+      "Age Group": "",
+      "Event Type": "Men's Doubles, Women's Doubles, Mixed Doubles, Team Event",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/570",
+      "Start Date": "2027-04-09",
+      "End Date": "2027-04-11",
+      "Reg Deadline": "2027-03-29",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM150–RM1,500/team",
+      "Prize Pool (RM)": "63800",
+      "edition_id": "MTPB-0253",
+      "source_listing_id": "Sportssync/570",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 63800.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 150.0,
+          "max": 1500.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0254",
+      "Status": "Verified",
+      "Tournament Name": "Road To 16 Pickleball Championship Series 3",
+      "Organizer": "Euisen Yong Chyan Syiang",
+      "Venue": "CAVE by PP Club, Ampang",
+      "State": "Selangor",
+      "Skill Level": "Combined 6.0, Combined 6.5, Combined 7",
+      "Age Group": "",
+      "Event Type": "Women's Doubles, Men's Doubles, Mixed Doubles",
+      "Source Platform": "Sportssync",
+      "Registration URL": "https://www.sportssync.asia/tournament/595",
+      "Start Date": "2027-05-22",
+      "End Date": "2027-05-23",
+      "Reg Deadline": "2027-05-10",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "RM180/team",
+      "Prize Pool (RM)": "6000",
+      "edition_id": "MTPB-0254",
+      "source_listing_id": "Sportssync/595",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": 6000.0,
+          "status": "known"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "known",
+          "unit": "team",
+          "min": 180.0,
+          "max": 180.0,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": [
+          "advertised_myr",
+          "fee_team"
+        ]
+      },
+      "source_verified": "2026-12-30",
+      "date_conflict": false
+    },
+    {
+      "ID": "MTPB-0255",
+      "Status": "Verified",
+      "Tournament Name": "PPA Tour Asia — Penang Open 2027",
+      "Organizer": "PPA Tour Asia",
+      "Venue": "",
+      "State": "Penang",
+      "Skill Level": "TBC",
+      "Age Group": "",
+      "Event Type": "",
+      "Source Platform": "PPA Tour Asia",
+      "Registration URL": "https://www.ppatour-asia.com/tournament/2027/penang-open-2027/",
+      "Start Date": "2027-03-16",
+      "End Date": "2027-03-20",
+      "Reg Deadline": "TBC",
+      "Date Added": "2026-12-30",
+      "Last Checked": "2026-12-30",
+      "Entry Fee (RM)": "TBC",
+      "Prize Pool (RM)": "",
+      "edition_id": "MTPB-0255",
+      "source_listing_id": "PPA Tour Asia/penang-open-2027",
+      "economics": {
+        "currency": "MYR",
+        "basis": "unknown",
+        "rewards": "",
+        "total": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "cash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "noncash": {
+          "amount": null,
+          "status": "unknown"
+        },
+        "fee": {
+          "currency": "MYR",
+          "status": "unknown",
+          "unit": "unknown",
+          "min": null,
+          "max": null,
+          "tiers": [],
+          "deposit": null
+        },
+        "eligible_metrics": []
+      },
+      "source_verified": "2026-12-30",
       "date_conflict": false
     }
   ]

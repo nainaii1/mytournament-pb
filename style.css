@@ -385,6 +385,46 @@ ol, ul { padding: 0; list-style: none; }
 .btn-share .i { width: 19px; height: 19px; }
 
 /* states */
+/* Tour stops: the amber ball hops on entry and when a player returns to the card. */
+.tour-stop {
+  --bl: var(--ball);
+  background: linear-gradient(110deg, rgba(240,165,0,.13), transparent 65%);
+}
+.tour-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  padding: 4px 9px;
+  border-radius: 99px;
+  color: var(--surround);
+  background: var(--ball);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.tour-label::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ball) 1px, transparent 1.3px) 0 0 / 4px 4px, var(--surround);
+}
+.s-bar.tour-bar { background: repeating-linear-gradient(-45deg, var(--ball) 0 5px, #ffd77f 5px 10px); }
+@media (prefers-reduced-motion: no-preference) {
+  .tour-label::before { animation: tour-serve .72s ease-out; }
+  .tour-stop:is(:hover, :focus-within) .tour-label::before { animation-name: tour-return; }
+}
+@keyframes tour-serve {
+  from { transform: translate(-10px, -9px) rotate(-150deg); }
+  35%, 75% { transform: translateY(2px) scaleY(.85); }
+  55% { transform: translateY(-6px) rotate(65deg); }
+}
+@keyframes tour-return {
+  40% { transform: translateY(-8px) rotate(-95deg); }
+  75% { transform: translateY(2px) scaleY(.85); }
+}
 .box.is-soon { --bl: var(--ball); }
 .box.is-soon .score-l { color: var(--ball); }
 .box.is-closed { border-style: dashed; --bl: rgba(244,246,241,.55); }

@@ -79,7 +79,9 @@ function annotate(t, today) {
   const isClosingSoon = !isClosed && days !== null && days >= 0 && days <= 7;
   const isLive = DATE_RE.test(sStr) && today >= sStr && today <= (DATE_RE.test(eStr) ? eStr : sStr);
   const isPast = isPastDate(lastDay(t), today);
-  return { ...t, isClosed, isClosingSoon, isLive, isPast, dlDays: days };
+  const isTour = t["Source Platform"] === "PPA Tour Asia";
+  const deadlineTBC = lower === "tbc" && !isClosed;
+  return { ...t, isTour, deadlineTBC, isClosed, isClosingSoon, isLive, isPast, dlDays: days };
 }
 
 async function fetchTournaments() {
@@ -187,10 +189,11 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 function endInfo(t, today) {
   if (t.isPast) return { cls: "is-past", word: "Played", sub: shortDate(lastDay(t)) };
   if (t.isLive) return { cls: "is-live", word: "On now", sub: `Ends ${shortDate(lastDay(t))}` };
+  if (t.deadlineTBC) return { cls: "is-pending", word: "TBC", sub: "Reg deadline" };
   if (t.isClosed) {
     const sd = daysUntil(t["Start Date"], today);
     const sub = sd === 1 ? "Starts tomorrow" : sd > 1 ? `Starts in ${plural(sd, "day")}` : "";
-    return { cls: "is-closed", word: "Reg closed", sub };
+    return { cls: "is-closed", word: (t["Reg Deadline"] || "").trim().toLowerCase() === "closed" ? "Closed" : "Reg closed", sub };
   }
   const raw = (t["Reg Deadline"] || "").trim();
   const d = t.dlDays;
@@ -342,7 +345,7 @@ const matchesSkill = t => {
 };
 const matchesMonth = t => !monthFilter || !DATE_RE.test(t["Start Date"] || "") || t["Start Date"].startsWith(monthFilter);
 const matchesState = t => !stateFilter || (t.State || "").trim() === stateFilter;
-const matchesSearch = t => !searchQuery || ["Tournament Name", "Venue", "State", "Skill Level", "Organizer"].some(k => (t[k] || "").toLowerCase().includes(searchQuery));
+const matchesSearch = t => !searchQuery || ["Tournament Name", "Venue", "State", "Skill Level", "Organizer", "Source Platform"].some(k => (t[k] || "").toLowerCase().includes(searchQuery));
 
 // ── Render helpers ────────────────────────────────────────────────────────
 function flipsHTML(text, { word = false, hide = false } = {}) {
@@ -367,6 +370,10 @@ function boxDate(t, today) {
 }
 
 const LVL = { novice: ["Novice", "<3.0"], intermediate: ["Inter", "<3.5"], advanced: ["Adv", "<4.0"], open: ["Open", ""] };
+
+function tourLabel(t) {
+  return t.isTour ? '<span class="tour-label">PPA Tour Asia</span>' : "";
+}
 
 function renderBox(t, today) {
   const id = esc(t.ID || "");
@@ -401,13 +408,15 @@ function renderBox(t, today) {
     const on = platform ? `<span> on ${esc(platform)}</span>` : "";
     if (t.isPast) action = `<a class="btn-reg btn-reg--ghost" href="${href}" target="_blank" rel="noopener">Event page${on}</a>`;
     else if (t.isClosed) action = `<a class="btn-reg btn-reg--ghost" href="${href}" target="_blank" rel="noopener">View event${on}</a>`;
+    else if (t.isTour && t.deadlineTBC) action = `<a class="btn-reg" href="${href}" target="_blank" rel="noopener">Get notified ${icon("i-out")}</a>`;
     else action = `<a class="btn-reg" data-hit href="${href}" target="_blank" rel="noopener">Register${on} ${icon("i-out")}</a>`;
   }
 
   return `
-<article class="box ${e.cls}" id="${id}" aria-labelledby="n-${id}">
+<article class="box ${e.cls}${t.isTour ? " tour-stop" : ""}" id="${id}" aria-labelledby="n-${id}">
   <p class="box-date">${boxDate(t, today)}</p>
   <div class="box-head">
+    ${tourLabel(t)}
     <h3 class="box-name" id="n-${id}">${esc(name)}</h3>
     <p class="box-where">${state ? `<span class="st" title="${esc(state)}">${esc(stateCode(state))}</span>` : ""}<span>${esc([t.Venue, state].filter(Boolean).join(", "))}</span></p>
   </div>
@@ -463,12 +472,14 @@ function renderRow(t, today) {
     const href = esc(url);
     if (t.isPast) action = `<a class="btn-reg btn-reg--ghost sm" href="${href}" target="_blank" rel="noopener">Event page</a>`;
     else if (t.isClosed) action = `<a class="btn-reg btn-reg--ghost sm" href="${href}" target="_blank" rel="noopener">View event</a>`;
+    else if (t.isTour && t.deadlineTBC) action = `<a class="btn-reg sm" href="${href}" target="_blank" rel="noopener">Get notified ${icon("i-out")}</a>`;
     else action = `<a class="btn-reg sm" data-hit href="${href}" target="_blank" rel="noopener">Register ${icon("i-out")}</a>`;
   }
   return `
-<article class="row ${e.cls}" id="${id}" aria-labelledby="n-${id}">
+<article class="row ${e.cls}${t.isTour ? " tour-stop" : ""}" id="${id}" aria-labelledby="n-${id}">
   <p class="row-date">${date}</p>
   <div class="row-main">
+    ${tourLabel(t)}
     <h3 class="row-name" id="n-${id}">${esc(name)}</h3>
     <p class="row-sub">${state ? `<span class="st" title="${esc(state)}">${esc(stateCode(state))}</span>` : ""}<span>${esc(t.Venue || state)}</span>${lv.length ? `<span class="row-lv">${esc(lv.join(", "))}</span>` : ""}</p>
   </div>
@@ -496,7 +507,7 @@ ${list.map(t => rows ? renderRow(t, today) : renderBox(t, today)).join("")}
 
 // ── Hero: scoreboard and next to close ───────────────────────────────────
 function renderHero(all) {
-  const open = all.filter(t => !t.isPast && !t.isClosed);
+  const open = all.filter(t => !t.isPast && !t.isClosed && !t.deadlineTBC);
   const soon = all.filter(t => t.isClosingSoon);
   const states = new Set(open.map(t => (t.State || "").trim()).filter(Boolean)).size;
   $("sb-closing").outerHTML = flipsHTML(soon.length).replace('class="flips"', 'class="flips sb-n" id="sb-closing"');
@@ -572,10 +583,10 @@ function renderCalendar() {
       extra = `<i class="s-dl" style="grid-column:${dd + 1}" title="Registration closes ${esc(shortDate(dl))}"></i>`;
       if (dd + 2 < c0) extra += `<i class="s-wait" style="grid-column:${dd + 2} / ${c0}"></i>`;
     }
-    const cls = t.isClosed ? " closed" : t.isClosingSoon ? " soon" : "";
-    const status = t.isClosed ? "registration closed" : t.isClosingSoon ? "closing this week" : "registration open";
+    const cls = t.isClosed ? " closed" : t.isClosingSoon ? " soon" : t.isTour ? " tour-bar" : "";
+    const status = t.isClosed ? "registration closed" : t.deadlineTBC ? "deadline TBC" : t.isClosingSoon ? "closing this week" : "registration open";
     return `<div class="s-row">
-      <a class="s-name" href="#${esc(t.ID)}" data-jump="${esc(t.ID)}"><span>${esc(t["Tournament Name"])}</span></a>
+      <a class="s-name" href="#${esc(t.ID)}" data-jump="${esc(t.ID)}"><span>${esc(t["Tournament Name"])}${t.deadlineTBC ? " · TBC" : t.isClosed ? " · Closed" : ""}</span></a>
       <div class="s-lane">${extra}<span class="s-bar${cls}" style="grid-column:${c0} / ${c1}" title="${esc(t["Tournament Name"])} · ${esc(shortDate(s))}${e !== s ? " – " + esc(shortDate(e)) : ""} · ${status}"></span></div>
     </div>`;
   }).join("");
