@@ -25,6 +25,8 @@ Vanilla HTML, CSS and JavaScript; Python data validation; GitHub Actions; Cloudf
 ```sh
 python3 -m http.server 8000
 # Open http://localhost:8000
+# After editing HTML, JS, CSS or the calendar snapshot, commit the updated index.html too.
+python3 scripts/version_site.py
 python3 -m unittest discover -s tests
 node --check app.js
 # Requires access to the source export; does not write the public snapshot.

@@ -54,6 +54,7 @@ After Mike confirms the import, refresh on a branch and review the diff.
 ```sh
 python3 scripts/validate_tournaments.py --reports ../operations --write
 python3 scripts/validate_tournaments.py --check
+python3 scripts/version_site.py  # Commit index.html with the snapshot so returning tabs detect it.
 python3 -m unittest discover -s tests
 ```
 
