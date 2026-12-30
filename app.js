@@ -1106,7 +1106,36 @@ function wire() {
   }
 }
 
+// A restored page can skip navigation entirely. Check only on return, never while reading.
+function watchForUpdates() {
+  const release = document.documentElement.dataset.release;
+  const day = todayMYT();
+  let checking = false;
+
+  async function checkRelease() {
+    if (document.hidden || checking || !release) return;
+    checking = true;
+    try {
+      const response = await fetch(location.pathname, { cache: "no-cache" });
+      if (!response.ok) return;
+      const latest = (await response.text()).match(/<html[^>]* data-release="([a-f0-9]+)"/)?.[1];
+      if (!document.hidden && latest && (latest !== release || todayMYT() !== day)) {
+        location.reload();
+      }
+    } catch {
+      // Keep the current calendar usable offline. Retry when connectivity returns.
+    } finally {
+      checking = false;
+    }
+  }
+
+  document.addEventListener("visibilitychange", checkRelease);
+  addEventListener("pageshow", event => { if (event.persisted) checkRelease(); });
+  addEventListener("online", checkRelease);
+}
+
 async function init() {
+  watchForUpdates();
   wire();
   Rally.init();
   Dribble.layout();
