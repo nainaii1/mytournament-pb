@@ -357,8 +357,8 @@ ol, ul { padding: 0; list-style: none; }
 .box-events li + li::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .7; vertical-align: middle; margin: -2px .55em 0; }
 .box-ages { display: flex; flex-wrap: wrap; gap: 6px; }
 .age { font-size: 12px; font-weight: 900; line-height: 1; padding: 5px 8px 4px; border-radius: 999px; background: var(--line); color: var(--court); }
-.box-base { grid-area: base; display: grid; gap: 12px; padding-top: 12px; border-top: 2px solid rgba(244,246,241,.2); }
-.box-money { display: flex; gap: 28px; }
+.box-base { grid-area: base; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 12px; border-top: 2px solid rgba(244,246,241,.2); }
+.box-money { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .box-money dt { font-size: 12px; font-weight: 700; color: var(--line-2); white-space: nowrap; }
 .box-money dd { font-weight: 800; font-size: 16px; line-height: 1.25; margin-top: 2px; overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .box-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
