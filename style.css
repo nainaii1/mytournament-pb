@@ -361,12 +361,12 @@ ol, ul { padding: 0; list-style: none; }
 .box-money { display: flex; gap: 28px; }
 .box-money dt { font-size: 12px; font-weight: 700; color: var(--line-2); white-space: nowrap; }
 .box-money dd { font-weight: 800; font-size: 16px; line-height: 1.25; margin-top: 2px; overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.box-foot { display: flex; align-items: center; gap: 10px; }
+.box-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .box-score { display: flex; align-items: center; gap: 8px; flex: none; }
 .box-score .flips { font-size: 26px; }
 .score-l { display: grid; font-size: 12px; font-weight: 800; line-height: 1.2; }
 .score-l small { font-size: 11.5px; font-weight: 700; color: var(--line-2); }
-.box-act { display: flex; gap: 8px; flex: 1; justify-content: flex-end; min-width: 0; }
+.box-act { display: flex; gap: 8px; flex: 1 0 min-content; justify-content: flex-end; }
 .btn-reg {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 46px; padding: 2px 16px 0; border-radius: 999px;
