@@ -347,6 +347,14 @@ const matchesMonth = t => !monthFilter || !DATE_RE.test(t["Start Date"] || "") |
 const matchesState = t => !stateFilter || (t.State || "").trim() === stateFilter;
 const matchesSearch = t => !searchQuery || ["Tournament Name", "Venue", "State", "Skill Level", "Organizer", "Source Platform"].some(k => (t[k] || "").toLowerCase().includes(searchQuery));
 
+function filteredTournaments() {
+  return allTournaments.filter(matchesMonth).filter(matchesState).filter(matchesSkill).filter(matchesSearch);
+}
+
+function hasFilters() {
+  return Boolean(searchQuery || monthFilter || stateFilter || skillFilters.size);
+}
+
 // ── Render helpers ────────────────────────────────────────────────────────
 function flipsHTML(text, { word = false, hide = false } = {}) {
   const cards = word
@@ -522,9 +530,8 @@ function renderHero(all) {
 // ── List ──────────────────────────────────────────────────────────────────
 function renderList() {
   const today = todayMYT();
-  const filtered = allTournaments.filter(matchesMonth).filter(matchesState).filter(matchesSkill).filter(matchesSearch);
-  const { closing, coming, past } = bucketTournaments(sortTournaments(filtered, sortMode));
-  const filtersOn = Boolean(searchQuery || monthFilter || stateFilter || skillFilters.size);
+  const { closing, coming, past } = bucketTournaments(sortTournaments(filteredTournaments(), sortMode));
+  const filtersOn = hasFilters();
   const visiblePast = (searchQuery || monthFilter) ? past : past.slice(0, RECENT_LIMIT);
 
   const kit = $("sec-closing"), svc = $("sec-coming"), out = $("sec-past");
@@ -558,57 +565,91 @@ function renderList() {
 }
 
 // ── Calendar: the season ──────────────────────────────────────────────────
+function calendarWindow(today, month) {
+  if (!month) return { start: today, length: CAL_DAYS };
+  const start = month + "-01";
+  const { y, m } = parts(start);
+  return { start, length: new Date(Date.UTC(y, m, 0)).getUTCDate() };
+}
+
 function renderCalendar() {
   const today = todayMYT();
-  const end = addDays(today, CAL_DAYS - 1);
-  const list = sortTournaments(allTournaments.filter(t => !t.isPast).filter(matchesSkill).filter(matchesSearch), "date")
-    .filter(t => DATE_RE.test(t["Start Date"] || "") && lastDay(t) >= today && t["Start Date"] <= end);
+  const { start, length } = calendarWindow(today, monthFilter);
+  const end = addDays(start, length - 1);
+  const list = sortTournaments(filteredTournaments(), "date")
+    .filter(t => DATE_RE.test(t["Start Date"] || "") && lastDay(t) >= start && t["Start Date"] <= end);
+  const { mon: monthName, y } = parts(start);
+  const heading = monthFilter
+    ? `${monthName} ${y}${stateFilter ? " · " + esc(stateFilter) : ""}`
+    : `Next 10 weeks<span class="sep"></span><span lang="ms">sepuluh minggu akan datang</span>`;
+  $("tally").textContent = plural(list.length, "event");
+  $("clear-all").hidden = !hasFilters();
 
+  const hasToday = start <= today && today <= end;
+  const hasTour = list.some(t => t.isTour && !t.isClosed && !t.isClosingSoon);
   let days = "", bg = "";
-  for (let i = 0; i < CAL_DAYS; i++) {
-    const ds = addDays(today, i), p = parts(ds);
+  for (let i = 0; i < length; i++) {
+    const ds = addDays(start, i), p = parts(ds);
     const we = p.dow === "Sat" || p.dow === "Sun", mon = p.dow === "Mon";
-    const label = i === 0 ? `<span class="wk">Today</span>` : (mon || p.d === 1) ? `<span class="wk">${p.d} ${p.mon}</span>` : "";
+    const label = ds === today ? `<span class="wk">Today</span>` : (mon || p.d === 1) ? `<span class="wk">${p.d} ${p.mon}</span>` : "";
     days += `<div class="sd">${label}<b>${p.d}</b>${p.dow.slice(0, 2)}</div>`;
-    bg += `<i class="${we ? "we" : ""}${mon ? " mon" : ""}${i === 0 ? " today" : ""}"></i>`;
+    bg += `<i class="${we ? "we" : ""}${mon ? " mon" : ""}${ds === today ? " today" : ""}"></i>`;
   }
   const rows = list.map(t => {
     const s = t["Start Date"], e = lastDay(t);
-    const c0 = Math.max(0, daysUntil(s, today)) + 1;
-    const c1 = Math.min(CAL_DAYS - 1, daysUntil(e, today)) + 2;
+    const c0 = Math.max(0, daysUntil(s, start)) + 1;
+    const c1 = Math.min(length - 1, daysUntil(e, start)) + 2;
     const dl = (t["Reg Deadline"] || "").trim();
-    const dd = daysUntil(dl, today);
+    const dd = daysUntil(dl, start);
     let extra = "";
-    if (!t.isClosed && dd !== null && dd >= 0 && dd < CAL_DAYS && dl < s) {
+    if (!t.isClosed && dd !== null && dd >= 0 && dd < length && dl < s) {
       extra = `<i class="s-dl" style="grid-column:${dd + 1}" title="Registration closes ${esc(shortDate(dl))}"></i>`;
       if (dd + 2 < c0) extra += `<i class="s-wait" style="grid-column:${dd + 2} / ${c0}"></i>`;
     }
     const cls = t.isClosed ? " closed" : t.isClosingSoon ? " soon" : t.isTour ? " tour-bar" : "";
-    const status = t.isClosed ? "registration closed" : t.deadlineTBC ? "deadline TBC" : t.isClosingSoon ? "closing this week" : "registration open";
+    const status = t.isPast ? "played" : t.isClosed ? "registration closed"
+      : t.deadlineTBC ? "deadline TBC" : t.isClosingSoon ? "closing this week" : "registration open";
+    const dates = e !== s ? `${shortDate(s)} – ${shortDate(e)}` : shortDate(s);
+    const deadline = t.isPast ? " · Played" : t.deadlineTBC ? " · Deadline TBC" : t.isClosed ? " · Closed" : "";
     return `<div class="s-row">
-      <a class="s-name" href="#${esc(t.ID)}" data-jump="${esc(t.ID)}"><span>${esc(t["Tournament Name"])}${t.deadlineTBC ? " · TBC" : t.isClosed ? " · Closed" : ""}</span></a>
-      <div class="s-lane">${extra}<span class="s-bar${cls}" style="grid-column:${c0} / ${c1}" title="${esc(t["Tournament Name"])} · ${esc(shortDate(s))}${e !== s ? " – " + esc(shortDate(e)) : ""} · ${status}"></span></div>
+      <a class="s-name" href="#${esc(t.ID)}" data-jump="${esc(t.ID)}"><span>${esc(t["Tournament Name"])}</span><small>${esc(dates)}${deadline}</small></a>
+      <div class="s-lane">${extra}<span class="s-bar${cls}" style="grid-column:${c0} / ${c1}" title="${esc(t["Tournament Name"])} · ${esc(dates)} · ${status}"></span></div>
     </div>`;
   }).join("");
 
   $("calendar-view").innerHTML = `
   <div class="season-head">
-    <h2 class="season-h">The season<em>Next 10 weeks<span class="sep"></span><span lang="ms">sepuluh minggu akan datang</span></em></h2>
+    <h2 class="season-h">The season<em>${heading}</em></h2>
     <div class="legend" aria-label="Legend">
-      <span><i class="lg lg-open"></i>Registration open</span>
+      ${hasTour ? '<span><i class="lg tour-bar"></i>PPA Tour Asia</span>' : ""}
+      <span><i class="lg lg-open"></i>Event dates</span>
       <span><i class="lg lg-closed"></i>Registration closed</span>
       <span><i class="lg lg-dl"></i>Deadline</span>
-      <span><i class="lg lg-net"></i>Today</span>
+      ${hasToday ? '<span><i class="lg lg-net"></i>Today</span>' : ""}
     </div>
   </div>
-  <div class="season-scroll" style="--days:${CAL_DAYS}">
+  <div class="season-scroll" style="--days:${length}">
     <div class="season-grid">
       <div class="s-bg" aria-hidden="true">${bg}</div>
       <div class="s-top"><div class="s-row"><div class="s-corner">${plural(list.length, "event")}</div><div class="s-days">${days}</div></div></div>
-      ${rows || `<div class="season-empty">No verified tournaments in this window yet. Recently played events are in the list.</div>`}
+      ${rows || `<div class="season-empty">No tournaments match this date range. Try another month or clear filters.</div>`}
     </div>
   </div>
-  <p class="season-note">Tap an event name to open it in the list.</p>`;
+  ${rows ? '<p class="season-note">Tap an event name to open it in the list.</p>' : ""}`;
+
+  // Bring the first match into view on narrow screens, leaving room for its sticky name.
+  if (monthFilter && list.length) {
+    const scroller = $("calendar-view").querySelector(".season-scroll");
+    const lane = scroller.querySelector(".s-lane");
+    const bar = lane.querySelector(".s-bar");
+    const bounds = bar.getBoundingClientRect();
+    const track = lane.getBoundingClientRect();
+    const right = scroller.getBoundingClientRect().left + scroller.clientLeft + scroller.clientWidth;
+    if (bounds.right > right) {
+      const lead = Math.min(2 * track.width / length, Math.max(0, right - track.left - bounds.width));
+      scroller.scrollLeft = Math.max(0, bounds.left - track.left - lead);
+    }
+  }
 }
 
 // ── The hero rally: one full point, about 13 seconds ─────────────────────
@@ -883,7 +924,6 @@ function setView(v, { scroll = true } = {}) {
     const a = $(id);
     if (k === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
-  if (v === "calendar") renderCalendar();
   if (scroll) scrollTo({ top: 0 });
   Dribble.show(!isList || heroOut);
   updateTitle();
@@ -912,7 +952,7 @@ function readURL() {
   pendingState = slug(p.get("state"));
   resolveState();
   const m = p.get("month") || "";
-  monthFilter = /^\d{4}-\d{2}$/.test(m) ? m : "";
+  monthFilter = /^\d{4}-(0[1-9]|1[0-2])$/.test(m) ? m : "";
   skillFilters.clear();
   (p.get("level") || "").split(",").forEach(l => { const k = LEVEL_ALIAS[l.trim().toLowerCase()]; if (k) skillFilters.add(k); });
   sortMode = ["deadline", "prize"].includes(p.get("sort")) ? p.get("sort") : "date";
@@ -956,7 +996,12 @@ function shareView() {
 }
 
 function jumpTo(id, { smooth = true } = {}) {
-  if (view !== "list") { setView("list", { scroll: false }); writeURL(true); }
+  if (view !== "list") {
+    setView("list", { scroll: false });
+    // Calendar filters may have changed since the list was last rendered.
+    renderList();
+    writeURL(true);
+  }
   let el = $(id);
   if (!el) {
     clearFilters();

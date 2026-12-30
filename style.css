@@ -259,7 +259,9 @@ ol, ul { padding: 0; list-style: none; }
 .sel .i { position: absolute; right: 8px; top: 50%; width: 15px; height: 15px; transform: translateY(-50%); pointer-events: none; color: var(--ink-2); }
 .sel select.on + .i { color: var(--court); }
 .sel option { background: #fff; color: #111; }
-.netbar.calendar .selects, .netbar.calendar .layout-sw { display: none; }
+.netbar.calendar .selects { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.netbar.calendar .sel:has(#f-sort), .netbar.calendar .layout-sw { display: none; }
+.netbar.calendar .tally-row { grid-column: 1 / -1; }
 .layout-sw { display: inline-flex; padding: 2px; border: 2px solid var(--surround-4); border-radius: 999px; background: var(--surround-2); justify-self: end; align-self: center; }
 .ls-btn { display: inline-grid; place-items: center; width: 40px; height: 36px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); transition: background-color .2s, color .2s; }
 .ls-btn .i { width: 19px; height: 19px; }
@@ -411,7 +413,8 @@ ol, ul { padding: 0; list-style: none; }
   border-radius: 50%;
   background: radial-gradient(circle, var(--ball) 1px, transparent 1.3px) 0 0 / 4px 4px, var(--surround);
 }
-.s-bar.tour-bar { background: repeating-linear-gradient(-45deg, var(--ball) 0 5px, #ffd77f 5px 10px); }
+.lg.tour-bar { width: 22px; height: 12px; border: 2px solid var(--court); border-radius: 2px; }
+.lg.tour-bar, .s-bar.tour-bar { background: repeating-linear-gradient(-45deg, var(--ball) 0 5px, #ffd77f 5px 10px); }
 @media (prefers-reduced-motion: no-preference) {
   .tour-label::before { animation: tour-serve .72s ease-out; }
   .tour-stop:is(:hover, :focus-within) .tour-label::before { animation-name: tour-return; }
@@ -501,19 +504,24 @@ ol, ul { padding: 0; list-style: none; }
 .lg-net { width: 6px; height: 16px; background: #0a1812 var(--mesh); background-size: 4px 4px; border-top: 3px solid var(--line); }
 
 .season-scroll {
+  container-type: inline-size;
   margin-top: 18px; overflow-x: auto; overscroll-behavior-x: contain;
   background: var(--court) var(--grain); border: 4px solid var(--line); border-radius: 3px;
-  --dw: 24px; --name: 128px;
+  --min-day: 24px; --dw: var(--min-day); --name: 128px;
 }
 .season-grid { position: relative; width: max-content; min-width: 100%; }
+@supports (width: 1cqi) {
+  .season-grid { --dw: max(var(--min-day), calc((100cqi - var(--name)) / var(--days))); }
+}
 .s-row { display: grid; grid-template-columns: var(--name) calc(var(--days) * var(--dw)); position: relative; }
 .s-row + .s-row { border-top: 1px solid rgba(244,246,241,.14); }
 .s-name {
   position: sticky; left: 0; z-index: 3; background: #175f42; border-right: 3px solid var(--line);
   padding: 9px 10px 7px 12px; font-size: 12.5px; font-weight: 800; line-height: 1.2; text-decoration: none; color: var(--line);
-  display: flex; align-items: center; min-height: 48px;
+  display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 48px;
 }
-.s-name span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.s-name span { overflow-wrap: anywhere; }
+.s-name small { color: var(--line-2); font-size: 11px; font-weight: 700; }
 .s-name:hover span { text-decoration: underline; }
 .s-lane { display: grid; grid-template-columns: repeat(var(--days), var(--dw)); align-items: center; position: relative; z-index: 1; }
 .s-bar { grid-row: 1; height: 22px; margin: 0 1px; border: 2px solid var(--line); border-radius: 2px; background: rgba(244,246,241,.14); min-width: calc(var(--dw) - 2px); }
@@ -535,7 +543,7 @@ ol, ul { padding: 0; list-style: none; }
 .s-bg i.today { position: relative; }
 .s-bg i.today::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 8px; margin-left: -4px; background: rgba(8,18,14,.55) var(--mesh); background-size: 5px 5px; border-top: 4px solid var(--line); }
 .s-here { position: absolute; z-index: 6; top: 2px; font-size: 10px; font-weight: 900; color: var(--dark); background: var(--line); padding: 3px 6px 2px; border-radius: 3px; white-space: nowrap; }
-.season-empty { padding: 28px; color: var(--line-2); }
+.season-empty { position: sticky; left: 0; width: min(85vw, 500px); padding: 28px; color: var(--line-2); }
 .season-note { margin-top: 12px; font-size: 13px; color: var(--ink-2); }
 
 /* ---------- about ---------- */
@@ -635,7 +643,7 @@ ol, ul { padding: 0; list-style: none; }
   .box-date .dd { font-size: 24px; }
   .about-pair { grid-template-columns: 1fr 1fr; }
   .hi-links { grid-template-columns: 1fr 1fr; }
-  .season-scroll { --dw: 26px; --name: 200px; }
+  .season-scroll { --min-day: 26px; --name: 200px; }
   .s-name { font-size: 13.5px; }
 }
 
@@ -702,7 +710,7 @@ ol, ul { padding: 0; list-style: none; }
   .box-score .flips { font-size: 36px; }
 
   .season-h { font-size: 40px; }
-  .season-scroll { --dw: 28px; --name: 240px; }
+  .season-scroll { --min-day: 28px; --name: 240px; }
   .s-name { font-size: 14px; min-height: 50px; }
 
   .about-court { padding: 46px 46px 42px; }
